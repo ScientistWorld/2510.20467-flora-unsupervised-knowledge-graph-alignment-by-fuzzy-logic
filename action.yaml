@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Hash split over saved alignment outputs; 92 train metric values, 92 test metric values; primary gaps: OpenEA +0.002 F1, structural exact_literal -0.119 overall_f1 with flora stable at 1.0, restaurant exact_literal -0.244 overall_f1 with flora stable at 1.0; validation passed."
+notes: "Packaging audit passed: download.sh has an executable public OpenEA fetch, paths line up, no committed shared paths; validation passed."
