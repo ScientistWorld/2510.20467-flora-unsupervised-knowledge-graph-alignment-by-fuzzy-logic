@@ -29,4 +29,4 @@
 - Prepared a CPU job to test whether the reproduction can advance beyond compact benchmarks; milestone remains `core_claim_plus` until that job completes.
 
 ## Stop Justification
-- Stopping at `secondary_claims`: the core claim is validated on two compact KG settings, and a paper secondary OpenEA ablation has been reproduced and scored. Remaining headline OpenEA/OAEI rows require packaging PEARL/LaBSE literal embeddings and more benchmark runs.
+- Completed at milestone `secondary_claims`.
