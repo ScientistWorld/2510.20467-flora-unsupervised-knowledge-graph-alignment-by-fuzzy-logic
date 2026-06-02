@@ -181,7 +181,6 @@ def evaluate_entity_links(name: str, predictions_dir: Path, gold_path: Path) -> 
         "precision": entity_metrics["precision"],
         "recall": entity_metrics["recall"],
         "f1": entity_metrics["f1"],
-        "true_positives": entity_metrics["true_positives"],
         "false_positives": entity_metrics["false_positives"],
         "false_negatives": entity_metrics["false_negatives"],
     }

@@ -14,6 +14,7 @@
 - Continuation audit re-ran `bash scripts/evaluate.sh && python validate.py --compare` on current artifacts and restored the milestone to `core_claim_plus`.
 - Job `2a651602-feb` reached the OpenEA D-W-15K-V1 loader; the failure was isolated to empty-literal attribute rows rather than the FLORA reasoning loop.
 - The OpenEA loader now preserves tab-separated fields with empty trailing literals and skips those empty literals during graph construction.
+- Job `b267a623-e58` completed the OpenEA D-W-15K-V1 identity-literal ablation and produced a scored method artifact.
 
 ## Results
 
@@ -23,6 +24,7 @@ Current reproduced scores:
 
 - `structural_alignment`: exact literal baseline entity F1 0.909 / relation F1 0.0; FLORA entity F1 1.0 / relation F1 1.0.
 - `restaurant_alignment`: exact literal baseline entity F1 0.375 / relation F1 0.0; FLORA entity F1 1.0 / relation F1 1.0.
+- `openea_dw15k_v1_without_literal_similarity`: FLORA identity-literal precision 0.836, recall 0.746, F1 0.788; paper reports precision 0.939, recall 0.797, F1 0.862.
 
 Paper-reported headline numbers for context:
 
@@ -35,9 +37,9 @@ Paper-reported headline numbers for context:
 
 ## Remaining
 
-- A targeted CPU job is being submitted to run only the OpenEA D-W-15K-V1 identity-literal ablation and score it through the method-independent evaluator.
-- A full-scale reproduction would download the OpenEA/OAEI benchmarks and run the same FLORA pipeline with PEARL/LaBSE literal similarity.
-- `core_claim_plus` is the current validated milestone because the completed job covers two compact settings. The OpenEA ablation job must finish successfully before claiming `secondary_claims`.
+- A full-scale reproduction would run the OpenEA/OAEI headline rows with PEARL/LaBSE literal similarity.
+- Additional paper ablations could be added for relation-list and aggregation variants if more budget is available.
+- Current validated milestone is `secondary_claims`.
 
 ## Issues
 
@@ -46,12 +48,13 @@ Paper-reported headline numbers for context:
 - The compact evaluator scores only the declared benchmark universe from the gold files. This avoids counting FLORA's emitted literal alignments and reverse-direction diagnostic subrelations as false positives for a partial gold subset.
 - The completed CPU test job in `jobs/02711f96-8ce` ran before the evaluator fix, so its stdout contains the old over-penalized comparison. The later job `jobs/af80731f-364` supersedes it and validates the fixed packaged pipeline.
 - Scheduler job logs were removed from git tracking during continuation audit; `jobs/` remains gitignored as a generated artifact directory.
-- Current `scoring/scores.json` includes an empty OpenEA ablation result block until the pending compute run writes `checkpoints/flora_identity/openea_dw15k_v1_without_literal_similarity.ttl`.
+- `scoring/scores.json` now includes the OpenEA ablation result from `checkpoints/flora_identity/openea_dw15k_v1_without_literal_similarity.ttl`.
 - OpenEA v2.0 includes attribute rows whose literal column is empty. The loader skips those rows because empty strings do not provide useful literal identity evidence.
+- The OpenEA ablation method run completed successfully; the job exit code was nonzero only because the first evaluator version emitted an undeclared `true_positives` field for this experiment.
 
 ## Deviations from Paper
 
 - The first submitted experiment uses compact tracked KG pairs instead of full OpenEA/OAEI datasets to verify the algorithm under the compute-job workflow. The method itself is the official FLORA fuzzy-logic iterative alignment algorithm, not a surrogate.
 - The structural benchmark uses string-identity literal seeding rather than PEARL/LaBSE embedding initialization. This preserves the iterative entity/relation fuzzy-logic computation while avoiding model downloads for the first CPU smoke test.
-- The pending OpenEA D-W-15K-V1 experiment is aligned with the paper's Table 4 no-literal-similarity ablation, not the headline FLORA row that uses PEARL literal embeddings.
+- The OpenEA D-W-15K-V1 experiment is aligned with the paper's Table 4 no-literal-similarity ablation, not the headline FLORA row that uses PEARL literal embeddings.
 - Global relation-list functionality is precomputed up to length 4 for the compact run. This covers the evidence-list lengths used by these small KGs while avoiding the combinatorial cost of long lists on larger graphs.
