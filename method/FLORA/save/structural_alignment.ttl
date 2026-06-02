@@ -49,25 +49,25 @@ br:employer	rdfs:subPropertyOf	ar:works_at	.#	1.0
 br:born	rdfs:subPropertyOf	ar:birth_date	.#	1.0
 br:born-	rdfs:subPropertyOf	ar:birth_date-	.#	1.0
 "Alpha Lab"	owl:sameAs	"Alpha Lab"	.#	1.0
-"Rose City"	owl:sameAs	"Rose City"	.#	1.0
 "Beta Lab"	owl:sameAs	"Beta Lab"	.#	1.0
-"Gamma Lab"	owl:sameAs	"Gamma Lab"	.#	1.0
-"Lake City"	owl:sameAs	"Lake City"	.#	1.0
 "Hill City"	owl:sameAs	"Hill City"	.#	1.0
-"1985-05-05"^^xsd:date	owl:sameAs	"1985-05-05"^^xsd:date	.#	1.0
-"1980-01-01"^^xsd:date	owl:sameAs	"1980-01-01"^^xsd:date	.#	1.0
+"Rose City"	owl:sameAs	"Rose City"	.#	1.0
+"Lake City"	owl:sameAs	"Lake City"	.#	1.0
+"Gamma Lab"	owl:sameAs	"Gamma Lab"	.#	1.0
 "1999-09-09"^^xsd:date	owl:sameAs	"1999-09-09"^^xsd:date	.#	1.0
+"1985-05-05"^^xsd:date	owl:sameAs	"1985-05-05"^^xsd:date	.#	1.0
 "1987-07-07"^^xsd:date	owl:sameAs	"1987-07-07"^^xsd:date	.#	1.0
-a:e_003	owl:sameAs	b:x_305	.#	1.0
-a:e_002	owl:sameAs	b:x_710	.#	0.1
-a:e_002	owl:sameAs	b:x_220	.#	1.0
-a:e_001	owl:sameAs	b:x_710	.#	1.0
-a:e_001	owl:sameAs	b:x_220	.#	0.1
+"1980-01-01"^^xsd:date	owl:sameAs	"1980-01-01"^^xsd:date	.#	1.0
 a:org_alpha	owl:sameAs	b:q_alpha	.#	1.0
-a:city_rose	owl:sameAs	b:q_rose	.#	1.0
-a:org_beta	owl:sameAs	b:q_beta	.#	1.0
-a:org_gamma	owl:sameAs	b:q_gamma	.#	1.0
 a:dangling_source	owl:sameAs	b:dangling_target	.#	0.8
-a:city_lake	owl:sameAs	b:q_lake	.#	1.0
+a:e_003	owl:sameAs	b:x_305	.#	1.0
+a:org_beta	owl:sameAs	b:q_beta	.#	1.0
 a:e_004	owl:sameAs	b:x_444	.#	1.0
 a:city_hill	owl:sameAs	b:q_hill	.#	1.0
+a:city_rose	owl:sameAs	b:q_rose	.#	1.0
+a:city_lake	owl:sameAs	b:q_lake	.#	1.0
+a:org_gamma	owl:sameAs	b:q_gamma	.#	1.0
+a:e_001	owl:sameAs	b:x_710	.#	1.0
+a:e_001	owl:sameAs	b:x_220	.#	0.1
+a:e_002	owl:sameAs	b:x_710	.#	0.1
+a:e_002	owl:sameAs	b:x_220	.#	1.0
