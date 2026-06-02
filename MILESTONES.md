@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-02 11:03] - core_claim_plus
+- Continuation audit restored the reset milestone: the current method code is the official FLORA fuzzy-logic algorithm, and `eval/` scores saved artifacts without importing from `method/`.
+- Re-ran `bash scripts/evaluate.sh && python validate.py --compare` on the current compact artifacts; the two validated compact settings still support the core claim.
+- Found that the newly added OpenEA D-W-15K-V1 ablation has no reproduced score yet, so a normal CPU job is being submitted to produce that artifact.
+
 ### [2026-06-02 10:54] - core_claim_plus
 - Verified completed CPU job `jobs/af80731f-364` ran the official FLORA fuzzy-logic alignment loop end-to-end on two compact KG settings.
 - `scoring/scores.json` shows FLORA beating the exact-literal baseline on both structural and restaurant alignment, including entity and relation F1.
@@ -14,4 +19,4 @@
 - Prepared a CPU job to test whether the reproduction can advance beyond compact benchmarks; milestone remains `core_claim_plus` until that job completes.
 
 ## Stop Justification
-- Not stopped; an additional OpenEA ablation job is being submitted.
+- Not stopped; a normal CPU job is being submitted for the OpenEA ablation result.

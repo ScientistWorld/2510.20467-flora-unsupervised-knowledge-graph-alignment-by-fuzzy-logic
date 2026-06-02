@@ -11,6 +11,7 @@
 - `scripts/method.sh` now runs the D-W-15K-V1 identity-literal ablation when the OpenEA archive has been downloaded.
 - `python validate.py --compare` passes after the completed CPU compute job `jobs/af80731f-364`.
 - Continuation audit confirmed the implementation is the actual FLORA fuzzy-logic alignment algorithm rather than a surrogate.
+- Continuation audit re-ran `bash scripts/evaluate.sh && python validate.py --compare` on current artifacts and restored the milestone to `core_claim_plus`.
 
 ## Results
 
@@ -32,7 +33,7 @@ Paper-reported headline numbers for context:
 
 ## Remaining
 
-- A CPU job is being submitted to run FLORA on OpenEA D-W-15K-V1 with identity literal initialization and score it through the method-independent evaluator.
+- A normal CPU job is being submitted to run FLORA on OpenEA D-W-15K-V1 with identity literal initialization and score it through the method-independent evaluator. The prior one-hour test job did not produce this artifact.
 - A full-scale reproduction would download the OpenEA/OAEI benchmarks and run the same FLORA pipeline with PEARL/LaBSE literal similarity.
 - `core_claim_plus` is the current validated milestone because the completed job covers two compact settings. The OpenEA ablation job must finish successfully before claiming `secondary_claims`.
 
@@ -43,6 +44,7 @@ Paper-reported headline numbers for context:
 - The compact evaluator scores only the declared benchmark universe from the gold files. This avoids counting FLORA's emitted literal alignments and reverse-direction diagnostic subrelations as false positives for a partial gold subset.
 - The completed CPU test job in `jobs/02711f96-8ce` ran before the evaluator fix, so its stdout contains the old over-penalized comparison. The later job `jobs/af80731f-364` supersedes it and validates the fixed packaged pipeline.
 - Scheduler job logs were removed from git tracking during continuation audit; `jobs/` remains gitignored as a generated artifact directory.
+- Current `scoring/scores.json` includes an empty OpenEA ablation result block until the pending compute run writes `checkpoints/flora_identity/openea_dw15k_v1_without_literal_similarity.ttl`.
 
 ## Deviations from Paper
 
