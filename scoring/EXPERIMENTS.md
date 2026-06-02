@@ -11,7 +11,3 @@ This experiment tests whether a KG alignment system works on the official small 
 ## openea_dw15k_v1_without_literal_similarity
 
 This experiment tests entity alignment on a standard OpenEA D-W-15K-V1 benchmark under a restricted lexical-evidence setting reported in the paper's ablation table. It measures whether a system can recover many gold entity links from the benchmark graph data when exact labels alone are insufficient.
-
-## openea_dy15k_v2_without_literal_similarity
-
-This experiment tests the same restricted lexical-evidence entity alignment setting on a second OpenEA benchmark pair. It checks whether performance transfers beyond the single D-W-15K-V1 graph pair.
