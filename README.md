@@ -147,4 +147,7 @@ For the current scaled reproduction, two tracked small benchmarks are used: a st
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
+
+## Stop Justification
+- Completed at milestone `core_claim`.
