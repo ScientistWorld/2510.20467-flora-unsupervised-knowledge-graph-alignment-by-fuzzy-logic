@@ -196,7 +196,21 @@ def evaluate_experiment(name: str, predictions_dir: Path, gold_path: Path) -> Di
     entity_predictions = bilateral_max(entity_scores)
     entity_metrics = prf(entity_predictions, entity_gold)
     relation_metrics = prf(relation_predictions, relation_gold)
+    overall_predictions = {
+        (f"entity:{left}", right) for left, right in entity_predictions
+    } | {
+        (f"relation:{left}", right) for left, right in relation_predictions
+    }
+    overall_gold = {
+        (f"entity:{left}", right) for left, right in entity_gold
+    } | {
+        (f"relation:{left}", right) for left, right in relation_gold
+    }
+    overall_metrics = prf(overall_predictions, overall_gold)
     return {
+        "overall_precision": overall_metrics["precision"],
+        "overall_recall": overall_metrics["recall"],
+        "overall_f1": overall_metrics["f1"],
         "entity_precision": entity_metrics["precision"],
         "entity_recall": entity_metrics["recall"],
         "entity_f1": entity_metrics["f1"],

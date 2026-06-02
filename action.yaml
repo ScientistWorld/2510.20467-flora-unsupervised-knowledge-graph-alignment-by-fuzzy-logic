@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Run evaluate_train.sh and evaluate_test.sh against saved checkpoint TTL outputs; populate scores_train.json and scores_test.json for split sanity review."
+notes: "Rerun train/test scoring after adding overall KG alignment metrics for the small KG slices; regenerate scores_train.json and scores_test.json from saved TTL outputs."
