@@ -167,6 +167,7 @@ def prf(predicted: Iterable[Pair], gold: Set[Pair]) -> Dict[str, float]:
     tp = len(pred_set & gold)
     fp = len(pred_set - gold)
     fn = len(gold - pred_set)
+    gold_count = len(gold)
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
@@ -177,6 +178,9 @@ def prf(predicted: Iterable[Pair], gold: Set[Pair]) -> Dict[str, float]:
         "true_positives": tp,
         "false_positives": fp,
         "false_negatives": fn,
+        "false_positive_rate": fp / gold_count if gold_count else 0.0,
+        "false_negative_rate": fn / gold_count if gold_count else 0.0,
+        "overprediction_rate": max(0, len(pred_set) - gold_count) / gold_count if gold_count else 0.0,
     }
 
 
@@ -202,9 +206,15 @@ def evaluate_experiment(name: str, predictions_dir: Path, gold_path: Path) -> Di
         "entity_tp": entity_metrics["true_positives"],
         "entity_fp": entity_metrics["false_positives"],
         "entity_fn": entity_metrics["false_negatives"],
+        "entity_fp_rate": entity_metrics["false_positive_rate"],
+        "entity_fn_rate": entity_metrics["false_negative_rate"],
+        "entity_overprediction_rate": entity_metrics["overprediction_rate"],
         "relation_tp": relation_metrics["true_positives"],
         "relation_fp": relation_metrics["false_positives"],
         "relation_fn": relation_metrics["false_negatives"],
+        "relation_fp_rate": relation_metrics["false_positive_rate"],
+        "relation_fn_rate": relation_metrics["false_negative_rate"],
+        "relation_overprediction_rate": relation_metrics["overprediction_rate"],
     }
 
 
@@ -224,6 +234,9 @@ def evaluate_entity_links(name: str, predictions_dir: Path, gold_path: Path) -> 
         "f1": entity_metrics["f1"],
         "false_positives": entity_metrics["false_positives"],
         "false_negatives": entity_metrics["false_negatives"],
+        "false_positive_rate": entity_metrics["false_positive_rate"],
+        "false_negative_rate": entity_metrics["false_negative_rate"],
+        "overprediction_rate": entity_metrics["overprediction_rate"],
     }
 
 
