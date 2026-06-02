@@ -545,7 +545,12 @@ def load_openea(loc, attr=True):
          for i in range(2):
              with open(os.path.join(loc,'attr_triples_{}'.format(i+1)), 'r', encoding='UTF-8') as f:
                  for line in f.readlines():
-                     head, attribute, literal = line.strip().split('\t')
+                     parts = line.rstrip('\n\r').split('\t', 2)
+                     if len(parts) < 3:
+                         continue
+                     head, attribute, literal = parts
+                     if not literal:
+                         continue
                      # process literals
                      if literal.startswith('"'):
                         # Datatypes
