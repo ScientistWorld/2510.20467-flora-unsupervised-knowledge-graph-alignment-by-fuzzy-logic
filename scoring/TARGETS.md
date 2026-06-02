@@ -23,3 +23,11 @@ Tests entity alignment on the paper's OpenEA D-W-15K-V1 benchmark under the rest
 - **Primary metric**: f1, higher is better
 - **Constraint metrics**: false_positives and false_negatives should remain low
 - **How to run**: run `bash scripts/download.sh`, write `checkpoints/<method>/openea_dw15k_v1_without_literal_similarity.ttl`, then run `bash scripts/evaluate.sh`
+
+## Additional: openea_dy15k_v2_without_literal_similarity
+
+Tests entity alignment on the paper's OpenEA D-Y-15K-V2 benchmark under the same restricted lexical-evidence ablation setting.
+
+- **Primary metric**: f1, higher is better
+- **Constraint metrics**: false_positives and false_negatives should remain low
+- **How to run**: run `bash scripts/download.sh`, write `checkpoints/<method>/openea_dy15k_v2_without_literal_similarity.ttl`, then run `bash scripts/evaluate.sh`

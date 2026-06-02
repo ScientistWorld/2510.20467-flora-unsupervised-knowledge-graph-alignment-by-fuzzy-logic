@@ -188,6 +188,7 @@ catboost_info/
 
 # Generated FLORA outputs outside checkpoints/
 method/FLORA/save/openea_dw15k_v1_without_literal_similarity.ttl
+method/FLORA/save/openea_dy15k_v2_without_literal_similarity.ttl
 
 # Python tool caches
 .pytest_cache/

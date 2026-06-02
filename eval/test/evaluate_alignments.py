@@ -23,6 +23,9 @@ ENTITY_LINK_EXPERIMENTS = {
     "openea_dw15k_v1_without_literal_similarity": Path(
         "data/downloads/OpenEA/OpenEA_dataset_v2.0/D_W_15K_V1/ent_links"
     ),
+    "openea_dy15k_v2_without_literal_similarity": Path(
+        "data/downloads/OpenEA/OpenEA_dataset_v2.0/D_Y_15K_V2/ent_links"
+    ),
 }
 
 

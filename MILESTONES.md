@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-02 12:14] - secondary_claims
+- Added a declared target for the paper's Table 4 OpenEA D-Y-15K-V2 identity-literal ablation.
+- Updated the method runner and method-independent evaluators so a compute job can produce and score `openea_dy15k_v2_without_literal_similarity`.
+- Preparing a CPU job to run that additional FLORA ablation; milestone remains `secondary_claims` until the new score is available.
+
 ### [2026-06-02 11:42] - secondary_claims
 - Job `b267a623-e58` completed the FLORA OpenEA D-W-15K-V1 identity-literal ablation and wrote `checkpoints/flora_identity/openea_dw15k_v1_without_literal_similarity.ttl`.
 - Fixed a schema mismatch in the evaluator, then validated the saved artifact with `bash scripts/evaluate.sh && python validate.py --compare`.

@@ -164,7 +164,7 @@
     },
     "openea_dw15k_v1_without_literal_similarity": {
       "description": "Paper Table 4 ablation on OpenEA D-W-15K-V1 using identity literal initialization instead of embedding literal similarity.",
-      "weight": 0.225,
+      "weight": 0.1125,
       "primary_metric": "f1",
       "metrics": {
         "precision": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of predicted entity links that are correct."},
@@ -182,6 +182,29 @@
           "precision": 0.939,
           "recall": 0.797,
           "f1": 0.862
+        }
+      }
+    },
+    "openea_dy15k_v2_without_literal_similarity": {
+      "description": "Paper Table 4 ablation on OpenEA D-Y-15K-V2 using identity literal initialization instead of embedding literal similarity.",
+      "weight": 0.1125,
+      "primary_metric": "f1",
+      "metrics": {
+        "precision": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of predicted entity links that are correct."},
+        "recall": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of gold entity links recovered by the method."},
+        "f1": {"higher_is_better": true, "coefficient": 1.0, "description": "Harmonic mean of precision and recall for entity alignment."},
+        "false_positives": {"higher_is_better": false, "coefficient": 0.0, "description": "Raw count of incorrect entity links for diagnostics."},
+        "false_negatives": {"higher_is_better": false, "coefficient": 0.0, "description": "Raw count of missed entity links for diagnostics."},
+        "false_positive_rate": {"higher_is_better": false, "coefficient": -0.15, "description": "Incorrect entity links normalized by the number of gold links."},
+        "false_negative_rate": {"higher_is_better": false, "coefficient": -0.15, "description": "Missed entity links normalized by the number of gold links."},
+        "overprediction_rate": {"higher_is_better": false, "coefficient": -0.1, "description": "Excess predicted entity links beyond the gold slice size, normalized by gold count."}
+      },
+      "results": {
+        "flora_identity": {
+          "type": "proposed",
+          "precision": 0.962,
+          "recall": 0.925,
+          "f1": 0.943
         }
       }
     },

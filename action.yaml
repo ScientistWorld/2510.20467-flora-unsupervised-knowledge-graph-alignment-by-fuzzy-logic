@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 0
+test: false
 milestone: secondary_claims
-notes: "Final verification passed after removing an unrun target and tightening scoring/docs; workspace is ready as a gym with documented scale limitations."
+notes: "Run the official FLORA loop on the OpenEA D-Y-15K-V2 identity-literal ablation, then evaluate and validate all available artifacts."
