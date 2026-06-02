@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
-gpus: 0
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Continuation audit restored core_claim_plus. Run a normal CPU job for compact validation plus the OpenEA D-W-15K-V1 identity-literal ablation and compare scores."
+notes: "Retry the OpenEA D-W-15K-V1 identity-literal FLORA ablation after fixing empty-literal attribute loading; run targeted script and validate scores."

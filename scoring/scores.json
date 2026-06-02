@@ -1,7 +1,16 @@
 {
   "experiments": {
     "openea_dw15k_v1_without_literal_similarity": {
-      "results": {}
+      "results": {
+        "flora_identity": {
+          "f1": 0.788284636802594,
+          "false_negatives": 3817,
+          "false_positives": 2190,
+          "precision": 0.8362371943468182,
+          "recall": 0.7455333333333334,
+          "true_positives": 11183
+        }
+      }
     },
     "restaurant_alignment": {
       "results": {
