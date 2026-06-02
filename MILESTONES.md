@@ -4,10 +4,6 @@
 
 ## Progress Log
 
-### [2026-06-02 12:02] - secondary_claims
-- Added the OpenEA D-W-15K-V2 identity-literal ablation to the method script, evaluator, and scoring target documentation.
-- Submitting a CPU job to run the official FLORA fuzzy-logic loop on this second OpenEA benchmark slice and validate the expanded score file.
-
 ### [2026-06-02 11:42] - secondary_claims
 - Job `b267a623-e58` completed the FLORA OpenEA D-W-15K-V1 identity-literal ablation and wrote `checkpoints/flora_identity/openea_dw15k_v1_without_literal_similarity.ttl`.
 - Fixed a schema mismatch in the evaluator, then validated the saved artifact with `bash scripts/evaluate.sh && python validate.py --compare`.

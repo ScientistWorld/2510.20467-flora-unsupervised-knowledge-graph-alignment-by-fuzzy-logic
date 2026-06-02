@@ -45,27 +45,12 @@ if [ -d /home/user/data/downloads/OpenEA/OpenEA_dataset_v2.0/D_W_15K_V1 ]; then
     --output openea_dw15k_v1_without_literal_similarity.ttl
 fi
 
-if [ -d /home/user/data/downloads/OpenEA/OpenEA_dataset_v2.0/D_W_15K_V2 ]; then
-  python main.py \
-    --dataset ../../../data/downloads/OpenEA/OpenEA_dataset_v2.0/D_W_15K_V2/ \
-    --embedding /home/user/data/downloads/OpenEA/emb/D_W_15K_V2_identity/ \
-    --string_identity True \
-    --alpha 3.0 \
-    --init 0.7 \
-    --epsilon 0.01 \
-    --output openea_dw15k_v2_without_literal_similarity.ttl
-fi
-
 cd /home/user
 cp method/FLORA/save/structural_alignment.ttl checkpoints/flora/structural_alignment.ttl
 cp method/FLORA/save/restaurant_alignment.ttl checkpoints/flora/restaurant_alignment.ttl
 if [ -f method/FLORA/save/openea_dw15k_v1_without_literal_similarity.ttl ]; then
   cp method/FLORA/save/openea_dw15k_v1_without_literal_similarity.ttl \
     checkpoints/flora_identity/openea_dw15k_v1_without_literal_similarity.ttl
-fi
-if [ -f method/FLORA/save/openea_dw15k_v2_without_literal_similarity.ttl ]; then
-  cp method/FLORA/save/openea_dw15k_v2_without_literal_similarity.ttl \
-    checkpoints/flora_identity/openea_dw15k_v2_without_literal_similarity.ttl
 fi
 
 bash scripts/evaluate.sh

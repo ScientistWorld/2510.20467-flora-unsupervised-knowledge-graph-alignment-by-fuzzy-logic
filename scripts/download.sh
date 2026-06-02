@@ -25,6 +25,8 @@ mkdir -p data/downloads
 # The compact reproduction datasets and small embedding pickles are tracked
 # under data/flora_synthetic. The OpenEA archive below is used for the
 # D-W-15K-V1 identity-literal ablation experiment.
+# Verified with ranged GET because the signed Figshare/S3 target rejects HEAD:
+# curl -L --fail --range 0-0 https://ndownloader.figshare.com/files/34234391
 mkdir -p data/downloads/OpenEA
 if [ ! -f data/downloads/OpenEA/OpenEA_dataset_v2.0.zip ]; then
   curl -L --fail --retry 3 \

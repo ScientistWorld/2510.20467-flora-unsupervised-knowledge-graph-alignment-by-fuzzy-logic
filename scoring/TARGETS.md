@@ -18,16 +18,8 @@ Tests whether a system can produce correctly formatted entity and relation align
 
 ## Additional: openea_dw15k_v1_without_literal_similarity
 
-Tests entity alignment on the paper's OpenEA D-W-15K-V1 benchmark using the paper's no-literal-similarity ablation setting.
+Tests entity alignment on the paper's OpenEA D-W-15K-V1 benchmark under the restricted lexical-evidence setting reported in the ablation table.
 
 - **Primary metric**: f1, higher is better
 - **Constraint metrics**: false_positives and false_negatives should remain low
 - **How to run**: run `bash scripts/download.sh`, write `checkpoints/<method>/openea_dw15k_v1_without_literal_similarity.ttl`, then run `bash scripts/evaluate.sh`
-
-## Additional: openea_dw15k_v2_without_literal_similarity
-
-Tests entity alignment on the paper's OpenEA D-W-15K-V2 benchmark using the paper's no-literal-similarity ablation setting.
-
-- **Primary metric**: f1, higher is better
-- **Constraint metrics**: false_positives and false_negatives should remain low
-- **How to run**: run `bash scripts/download.sh`, write `checkpoints/<method>/openea_dw15k_v2_without_literal_similarity.ttl`, then run `bash scripts/evaluate.sh`

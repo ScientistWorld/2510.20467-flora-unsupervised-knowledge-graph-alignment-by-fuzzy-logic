@@ -1,5 +1,3 @@
 action: done
-gpus: 0
-test: false
 milestone: secondary_claims
-notes: "Packaging audit passed: download.sh has an executable public OpenEA fetch, paths line up, no committed shared paths; validation passed."
+notes: "Final verification passed after removing an unrun target and tightening scoring/docs; workspace is ready as a gym with documented scale limitations."

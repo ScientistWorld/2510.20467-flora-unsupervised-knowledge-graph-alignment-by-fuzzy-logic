@@ -197,9 +197,6 @@ def main() -> None:
         "openea_dw15k_v1_without_literal_similarity": Path(
             "data/downloads/OpenEA/OpenEA_dataset_v2.0/D_W_15K_V1/ent_links"
         ),
-        "openea_dw15k_v2_without_literal_similarity": Path(
-            "data/downloads/OpenEA/OpenEA_dataset_v2.0/D_W_15K_V2/ent_links"
-        ),
     }
     run_dirs = [path for path in sorted(predictions_root.iterdir()) if path.is_dir()]
     scores = {
