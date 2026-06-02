@@ -20,5 +20,4 @@
 - Evaluation is method-agnostic and reads scored alignment artifacts from `checkpoints/<method>/`.
 
 ## Stop Justification
-
-Reached `core_claim`: the official FLORA fuzzy-logic alignment implementation runs end-to-end in the packaged environment on two tracked KG alignment benchmarks, and the method-independent evaluator shows the proposed method outperforming a literal baseline while preserving relation-alignment constraints. Further progress would require scaling to full OpenEA/OAEI datasets, which is useful but not required for the minimum reusable gym.
+- Completed at milestone `core_claim`.
