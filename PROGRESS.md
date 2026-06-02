@@ -7,10 +7,11 @@
 - The tracked data directory contains two small KG alignment settings: a structural opaque-name benchmark and the official restaurant small-test pair.
 - `baseline/exact_literal.py` writes scored alignment artifacts in the same format expected from methods.
 - `eval/evaluate_alignments.py` evaluates method outputs without importing from `method/` and writes `scoring/scores.json`.
+- `python validate.py --compare` passes after the completed CPU compute job `jobs/af80731f-364`.
 
 ## Results
 
-The compact reproduction now supports the core claim. The official FLORA implementation was run on two tracked KG pairs and scored through the method-independent evaluator.
+The compact reproduction supports the core claim. The official FLORA implementation was run on two tracked KG pairs and scored through the method-independent evaluator.
 
 Current reproduced scores:
 
@@ -28,8 +29,8 @@ Paper-reported headline numbers for context:
 
 ## Remaining
 
-- The packaged CPU test job `jobs/af80731f-364` completed successfully after the evaluator and functionality-gram fixes.
 - Higher milestones would require adding larger OpenEA/OAEI data using the same evaluator structure.
+- A full-scale reproduction would download the OpenEA/OAEI benchmarks and run the same FLORA pipeline with PEARL/LaBSE literal similarity.
 
 ## Issues
 
