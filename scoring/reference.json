@@ -1,8 +1,104 @@
 {
   "experiments": {
+    "openea_dw15k_v1_unsupervised": {
+      "description": "Paper Table 1, OpenEA D-W-15K-V1 unsupervised entity alignment.",
+      "weight": 0.2,
+      "primary_metric": "f1",
+      "metrics": {
+        "precision": {"higher_is_better": true, "coefficient": 0.5},
+        "recall": {"higher_is_better": true, "coefficient": 0.5},
+        "f1": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "paris": {
+          "type": "baseline",
+          "precision": 0.953,
+          "recall": 0.726,
+          "f1": 0.824
+        },
+        "flora": {
+          "type": "proposed",
+          "precision": 0.954,
+          "recall": 0.838,
+          "f1": 0.893
+        }
+      }
+    },
+    "openea_dw15k_v2_unsupervised": {
+      "description": "Paper Table 1, OpenEA D-W-15K-V2 unsupervised entity alignment.",
+      "weight": 0.2,
+      "primary_metric": "f1",
+      "metrics": {
+        "precision": {"higher_is_better": true, "coefficient": 0.5},
+        "recall": {"higher_is_better": true, "coefficient": 0.5},
+        "f1": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "paris": {
+          "type": "baseline",
+          "precision": 0.950,
+          "recall": 0.850,
+          "f1": 0.897
+        },
+        "flora": {
+          "type": "proposed",
+          "precision": 0.978,
+          "recall": 0.947,
+          "f1": 0.962
+        }
+      }
+    },
+    "oaei_mem_st_overall": {
+      "description": "Paper Table 3, OAEI Memory-Alpha/Star-Trek overall KG alignment.",
+      "weight": 0.15,
+      "primary_metric": "overall_f1",
+      "metrics": {
+        "overall_precision": {"higher_is_better": true, "coefficient": 0.5},
+        "overall_recall": {"higher_is_better": true, "coefficient": 0.5},
+        "overall_f1": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "atmatcher": {
+          "type": "baseline",
+          "overall_precision": 0.96,
+          "overall_recall": 0.92,
+          "overall_f1": 0.94
+        },
+        "flora": {
+          "type": "proposed",
+          "overall_precision": 0.96,
+          "overall_recall": 0.95,
+          "overall_f1": 0.95
+        }
+      }
+    },
+    "oaei_star_swt_overall": {
+      "description": "Paper Table 3, OAEI Star-Wars/SWTOR overall KG alignment.",
+      "weight": 0.15,
+      "primary_metric": "overall_f1",
+      "metrics": {
+        "overall_precision": {"higher_is_better": true, "coefficient": 0.5},
+        "overall_recall": {"higher_is_better": true, "coefficient": 0.5},
+        "overall_f1": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "atmatcher": {
+          "type": "baseline",
+          "overall_precision": 0.95,
+          "overall_recall": 0.91,
+          "overall_f1": 0.93
+        },
+        "flora": {
+          "type": "proposed",
+          "overall_precision": 0.98,
+          "overall_recall": 0.96,
+          "overall_f1": 0.97
+        }
+      }
+    },
     "structural_alignment": {
       "description": "Scaled structural KG alignment benchmark used to test the core unsupervised alignment claim.",
-      "weight": 0.65,
+      "weight": 0.2,
       "primary_metric": "entity_f1",
       "metrics": {
         "entity_precision": {"higher_is_better": true, "coefficient": 0.5},
@@ -53,7 +149,7 @@
     },
     "restaurant_alignment": {
       "description": "Official small restaurant KG pair bundled with the FLORA repository, used as a smoke benchmark for entity and relation alignment artifacts.",
-      "weight": 0.35,
+      "weight": 0.1,
       "primary_metric": "entity_f1",
       "metrics": {
         "entity_precision": {"higher_is_better": true, "coefficient": 0.5},

@@ -24,6 +24,8 @@ Paper-reported headline numbers for context:
 - OAEI Memory-Alpha/Star-Trek overall FLORA: precision 0.96, recall 0.95, F1 0.95.
 - OAEI Star-Wars/Star-Trek overall FLORA: precision 0.98, recall 0.96, F1 0.97.
 
+`scoring/reference.json` now includes those paper-reported headline experiments as reference-only entries, plus the two compact scored experiments used by `scripts/evaluate.sh`.
+
 ## Remaining
 
 - Rerun the packaged scripts after the evaluator and functionality-gram fixes in a CPU test job.
@@ -34,6 +36,7 @@ Paper-reported headline numbers for context:
 - The full paper datasets are several GB and are not needed for the first smoke reproduction.
 - The official code imports HuggingFace models for literal embeddings; the current compact structural run uses string-identity initialization and tracked embedding placeholders to avoid network access on compute nodes.
 - The compact evaluator scores only the declared benchmark universe from the gold files. This avoids counting FLORA's emitted literal alignments and reverse-direction diagnostic subrelations as false positives for a partial gold subset.
+- The completed CPU test job in `jobs/02711f96-8ce` ran before the evaluator fix, so its stdout contains the old over-penalized comparison. A new CPU test submission is queued through `action.yaml` to rerun the packaged scripts with the fixed evaluator.
 
 ## Deviations from Paper
 

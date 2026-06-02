@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim
-notes: "CPU test rerun of baseline, FLORA compact benchmarks, evaluator, and validate.py --compare after scoring and functionality-gram fixes."
+notes: "CPU test rerun of baseline, FLORA compact benchmarks, evaluator, and validate.py --compare after scoring, reference, and functionality-gram fixes."
