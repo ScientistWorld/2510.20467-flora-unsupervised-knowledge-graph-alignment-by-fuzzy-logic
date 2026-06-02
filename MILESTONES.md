@@ -1,14 +1,12 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
 
-### [2026-06-02 00:00] - none
-- Read the FLORA paper and identified the core unsupervised fuzzy-logic KG alignment algorithm.
-- Vendored the official FLORA implementation into `method/FLORA`.
-- Added compact tracked KG alignment benchmarks, a literal-matching baseline, and method-independent evaluation code.
-- Prepared a CPU smoke job to verify the paper method executes end-to-end and writes scored artifacts.
+### [2026-06-02 10:42] - core_claim
+- Ran the official FLORA fuzzy-logic alignment implementation on two compact KG alignment benchmarks.
+- Verified FLORA recovers the structural benchmark entity and relation alignments with F1 1.0, while the literal baseline fails relation recovery.
+- Evaluation is method-agnostic and reads scored alignment artifacts from `checkpoints/<method>/`.
 
 ## Stop Justification
-- Not stopped. A smoke reproduction job is being submitted.

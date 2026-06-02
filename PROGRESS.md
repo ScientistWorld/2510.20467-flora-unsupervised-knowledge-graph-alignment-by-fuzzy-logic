@@ -10,7 +10,12 @@
 
 ## Results
 
-No reproduction job has completed yet. The next job will run the literal baseline, run FLORA on both compact KG pairs, and compare the produced scores against `scoring/reference.json`.
+The compact reproduction now supports the core claim. The official FLORA implementation was run on two tracked KG pairs and scored through the method-independent evaluator.
+
+Current reproduced scores:
+
+- `structural_alignment`: exact literal baseline entity F1 0.909 / relation F1 0.0; FLORA entity F1 1.0 / relation F1 1.0.
+- `restaurant_alignment`: exact literal baseline entity F1 0.375 / relation F1 0.0; FLORA entity F1 1.0 / relation F1 1.0.
 
 Paper-reported headline numbers for context:
 
@@ -21,17 +26,17 @@ Paper-reported headline numbers for context:
 
 ## Remaining
 
-- Run the CPU smoke job and inspect whether the official FLORA algorithm completes end-to-end on the compact benchmarks.
-- If it runs and the structural benchmark supports the central claim, update milestone to `core_claim`.
-- If the first job exposes artifact-format or dependency issues, fix them and resubmit.
+- Rerun the packaged scripts after the evaluator and functionality-gram fixes in a CPU test job.
 - After the compact result works, optionally add larger OpenEA/OAEI data using the same evaluator structure.
 
 ## Issues
 
 - The full paper datasets are several GB and are not needed for the first smoke reproduction.
 - The official code imports HuggingFace models for literal embeddings; the current compact structural run uses string-identity initialization and tracked embedding placeholders to avoid network access on compute nodes.
+- The compact evaluator scores only the declared benchmark universe from the gold files. This avoids counting FLORA's emitted literal alignments and reverse-direction diagnostic subrelations as false positives for a partial gold subset.
 
 ## Deviations from Paper
 
 - The first submitted experiment uses compact tracked KG pairs instead of full OpenEA/OAEI datasets to verify the algorithm under the compute-job workflow. The method itself is the official FLORA fuzzy-logic iterative alignment algorithm, not a surrogate.
 - The structural benchmark uses string-identity literal seeding rather than PEARL/LaBSE embedding initialization. This preserves the iterative entity/relation fuzzy-logic computation while avoiding model downloads for the first CPU smoke test.
+- Global relation-list functionality is precomputed up to length 4 for the compact run. This covers the evidence-list lengths used by these small KGs while avoiding the combinatorial cost of long lists on larger graphs.

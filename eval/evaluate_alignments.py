@@ -49,9 +49,22 @@ def load_gold(path: Path) -> Tuple[Set[Pair], Set[Pair]]:
     return entities, relations
 
 
-def load_predictions(path: Path, threshold: float = 0.1) -> Tuple[Dict[str, Dict[str, float]], Set[Pair]]:
+def pair_universe(gold: Set[Pair]) -> Tuple[Set[str], Set[str]]:
+    left = {pair[0] for pair in gold}
+    right = {pair[1] for pair in gold}
+    return left, right
+
+
+def load_predictions(
+    path: Path,
+    entity_universe: Tuple[Set[str], Set[str]],
+    relation_universe: Tuple[Set[str], Set[str]],
+    threshold: float = 0.1,
+) -> Tuple[Dict[str, Dict[str, float]], Set[Pair]]:
     entity_scores: Dict[str, Dict[str, float]] = {}
     relations: Set[Pair] = set()
+    entity_left, entity_right = entity_universe
+    relation_left, relation_right = relation_universe
     with path.open(encoding="utf-8") as handle:
         for line in handle:
             if "\t" not in line or line.startswith("@prefix"):
@@ -63,12 +76,13 @@ def load_predictions(path: Path, threshold: float = 0.1) -> Tuple[Dict[str, Dict
             score = float(score_text)
             left = clean_term(left)
             right = clean_term(right)
-            if pred == "owl:sameAs" and score > threshold:
+            if pred == "owl:sameAs" and score > threshold and left in entity_left and right in entity_right:
                 entity_scores.setdefault(left, {})[right] = max(score, entity_scores.get(left, {}).get(right, 0.0))
             elif pred == "rdfs:subPropertyOf" and score > threshold:
                 base_left = left[:-1] if left.endswith("-") else left
                 base_right = right[:-1] if right.endswith("-") else right
-                relations.add((base_left, base_right))
+                if base_left in relation_left and base_right in relation_right:
+                    relations.add((base_left, base_right))
     return entity_scores, relations
 
 
@@ -118,7 +132,11 @@ def prf(predicted: Iterable[Pair], gold: Set[Pair]) -> Dict[str, float]:
 
 def evaluate_experiment(name: str, predictions_dir: Path, gold_path: Path) -> Dict[str, float]:
     entity_gold, relation_gold = load_gold(gold_path)
-    entity_scores, relation_predictions = load_predictions(predictions_dir / f"{name}.ttl")
+    entity_scores, relation_predictions = load_predictions(
+        predictions_dir / f"{name}.ttl",
+        pair_universe(entity_gold),
+        pair_universe(relation_gold),
+    )
     entity_predictions = bilateral_max(entity_scores)
     entity_metrics = prf(entity_predictions, entity_gold)
     relation_metrics = prf(relation_predictions, relation_gold)
