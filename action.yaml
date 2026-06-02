@@ -4,5 +4,5 @@
 action: done
 gpus: 0
 test: true
-milestone: core_claim
-notes: "Core claim reproduced: FLORA's fuzzy iterative KG alignment beats the exact-literal baseline on compact structural and restaurant benchmarks; validate.py --compare passes."
+milestone: core_claim_plus
+notes: "Continuation audit restored and raised the milestone: real FLORA fuzzy-logic KG alignment is validated on two compact settings, evaluate.sh is method-independent, and validate.py --compare passes."

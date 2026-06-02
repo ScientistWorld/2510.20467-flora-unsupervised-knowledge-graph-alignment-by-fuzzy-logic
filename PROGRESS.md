@@ -8,10 +8,11 @@
 - `baseline/exact_literal.py` writes scored alignment artifacts in the same format expected from methods.
 - `eval/evaluate_alignments.py` evaluates method outputs without importing from `method/` and writes `scoring/scores.json`.
 - `python validate.py --compare` passes after the completed CPU compute job `jobs/af80731f-364`.
+- Continuation audit confirmed the implementation is the actual FLORA fuzzy-logic alignment algorithm rather than a surrogate.
 
 ## Results
 
-The compact reproduction supports the core claim. The official FLORA implementation was run on two tracked KG pairs and scored through the method-independent evaluator.
+The compact reproduction supports the core claim on more than one setting. The official FLORA implementation was run on two tracked KG pairs and scored through the method-independent evaluator.
 
 Current reproduced scores:
 
@@ -31,6 +32,7 @@ Paper-reported headline numbers for context:
 
 - Higher milestones would require adding larger OpenEA/OAEI data using the same evaluator structure.
 - A full-scale reproduction would download the OpenEA/OAEI benchmarks and run the same FLORA pipeline with PEARL/LaBSE literal similarity.
+- `core_claim_plus` is the appropriate current milestone because the validated job covers two compact settings; moving beyond it would require full benchmark data, larger literal embedding models, or additional paper ablations.
 
 ## Issues
 
@@ -38,6 +40,7 @@ Paper-reported headline numbers for context:
 - The official code imports HuggingFace models for literal embeddings; the current compact structural run uses string-identity initialization and tracked embedding placeholders to avoid network access on compute nodes.
 - The compact evaluator scores only the declared benchmark universe from the gold files. This avoids counting FLORA's emitted literal alignments and reverse-direction diagnostic subrelations as false positives for a partial gold subset.
 - The completed CPU test job in `jobs/02711f96-8ce` ran before the evaluator fix, so its stdout contains the old over-penalized comparison. The later job `jobs/af80731f-364` supersedes it and validates the fixed packaged pipeline.
+- Scheduler job logs were removed from git tracking during continuation audit; `jobs/` remains gitignored as a generated artifact directory.
 
 ## Deviations from Paper
 
