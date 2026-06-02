@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Rerun train/test scoring after adding overall KG alignment metrics for the small KG slices; regenerate scores_train.json and scores_test.json from saved TTL outputs."
+notes: "Hash split over saved alignment outputs; 92 train metric values, 92 test metric values; primary gaps: OpenEA +0.002 F1, structural exact_literal -0.119 overall_f1 with flora stable at 1.0, restaurant exact_literal -0.244 overall_f1 with flora stable at 1.0; validation passed."
