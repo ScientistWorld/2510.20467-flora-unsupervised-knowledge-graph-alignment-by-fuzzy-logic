@@ -51,6 +51,7 @@ Paper-reported headline numbers for context:
 - `scoring/scores.json` now includes the OpenEA ablation result from `checkpoints/flora_identity/openea_dw15k_v1_without_literal_similarity.ttl`.
 - OpenEA v2.0 includes attribute rows whose literal column is empty. The loader skips those rows because empty strings do not provide useful literal identity evidence.
 - The OpenEA ablation method run completed successfully; the job exit code was nonzero only because the first evaluator version emitted an undeclared `true_positives` field for this experiment.
+- Prepared a second OpenEA identity-literal ablation target for D-W-15K-V2 using the same official FLORA algorithm and downloaded OpenEA archive.
 
 ## Deviations from Paper
 
