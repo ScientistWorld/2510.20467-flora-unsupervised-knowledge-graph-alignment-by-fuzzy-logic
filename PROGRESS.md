@@ -28,15 +28,15 @@ Paper-reported headline numbers for context:
 
 ## Remaining
 
-- Rerun the packaged scripts after the evaluator and functionality-gram fixes in a CPU test job.
-- After the compact result works, optionally add larger OpenEA/OAEI data using the same evaluator structure.
+- The packaged CPU test job `jobs/af80731f-364` completed successfully after the evaluator and functionality-gram fixes.
+- Higher milestones would require adding larger OpenEA/OAEI data using the same evaluator structure.
 
 ## Issues
 
 - The full paper datasets are several GB and are not needed for the first smoke reproduction.
 - The official code imports HuggingFace models for literal embeddings; the current compact structural run uses string-identity initialization and tracked embedding placeholders to avoid network access on compute nodes.
 - The compact evaluator scores only the declared benchmark universe from the gold files. This avoids counting FLORA's emitted literal alignments and reverse-direction diagnostic subrelations as false positives for a partial gold subset.
-- The completed CPU test job in `jobs/02711f96-8ce` ran before the evaluator fix, so its stdout contains the old over-penalized comparison. A new CPU test submission is queued through `action.yaml` to rerun the packaged scripts with the fixed evaluator.
+- The completed CPU test job in `jobs/02711f96-8ce` ran before the evaluator fix, so its stdout contains the old over-penalized comparison. The later job `jobs/af80731f-364` supersedes it and validates the fixed packaged pipeline.
 
 ## Deviations from Paper
 
