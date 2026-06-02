@@ -1,0 +1,73 @@
+@prefix yago: <http://yago-knowledge.org/resource/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix wikibase: <http://wikiba.se/ontology#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema: <http://schema.org/> .
+@prefix cc: <http://creativecommons.org/ns#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix data: <https://www.wikidata.org/wiki/Special:EntityData/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix s: <http://www.wikidata.org/entity/statement/> .
+@prefix ref: <http://www.wikidata.org/reference/> .
+@prefix v: <http://www.wikidata.org/value/> .
+@prefix wdt: <http://www.wikidata.org/prop/direct/> .
+@prefix wpq: <http://www.wikidata.org/prop/quant/> .
+@prefix wdtn: <http://www.wikidata.org/prop/direct-normalized/> .
+@prefix p: <http://www.wikidata.org/prop/> .
+@prefix ps: <http://www.wikidata.org/prop/statement/> .
+@prefix psv: <http://www.wikidata.org/prop/statement/value/> .
+@prefix psn: <http://www.wikidata.org/prop/statement/value-normalized/> .
+@prefix pq: <http://www.wikidata.org/prop/qualifier/> .
+@prefix pqv: <http://www.wikidata.org/prop/qualifier/value/> .
+@prefix pqn: <http://www.wikidata.org/prop/qualifier/value-normalized/> .
+@prefix pr: <http://www.wikidata.org/prop/reference/> .
+@prefix prv: <http://www.wikidata.org/prop/reference/value/> .
+@prefix prn: <http://www.wikidata.org/prop/reference/value-normalized/> .
+@prefix wdno: <http://www.wikidata.org/prop/novalue/> .
+@prefix ys: <http://yago-knowledge.org/schema#> .
+ar:label	rdfs:subPropertyOf	br:name	.#	1.0
+ar:lives_in-	rdfs:subPropertyOf	br:residence-	.#	1.0
+ar:label-	rdfs:subPropertyOf	br:name-	.#	1.0
+ar:works_at-	rdfs:subPropertyOf	br:employer-	.#	1.0
+ar:lives_in	rdfs:subPropertyOf	br:residence	.#	1.0
+ar:works_at	rdfs:subPropertyOf	br:employer	.#	1.0
+ar:birth_date	rdfs:subPropertyOf	br:born	.#	1.0
+ar:birth_date-	rdfs:subPropertyOf	br:born-	.#	1.0
+br:name	rdfs:subPropertyOf	ar:label	.#	1.0
+br:residence-	rdfs:subPropertyOf	ar:lives_in-	.#	1.0
+br:name-	rdfs:subPropertyOf	ar:label-	.#	1.0
+br:employer-	rdfs:subPropertyOf	ar:works_at-	.#	1.0
+br:residence	rdfs:subPropertyOf	ar:lives_in	.#	1.0
+br:employer	rdfs:subPropertyOf	ar:works_at	.#	1.0
+br:born	rdfs:subPropertyOf	ar:birth_date	.#	1.0
+br:born-	rdfs:subPropertyOf	ar:birth_date-	.#	1.0
+"Alpha Lab"	owl:sameAs	"Alpha Lab"	.#	1.0
+"Beta Lab"	owl:sameAs	"Beta Lab"	.#	1.0
+"Lake City"	owl:sameAs	"Lake City"	.#	1.0
+"Hill City"	owl:sameAs	"Hill City"	.#	1.0
+"Gamma Lab"	owl:sameAs	"Gamma Lab"	.#	1.0
+"Rose City"	owl:sameAs	"Rose City"	.#	1.0
+"1987-07-07"^^xsd:date	owl:sameAs	"1987-07-07"^^xsd:date	.#	1.0
+"1985-05-05"^^xsd:date	owl:sameAs	"1985-05-05"^^xsd:date	.#	1.0
+"1999-09-09"^^xsd:date	owl:sameAs	"1999-09-09"^^xsd:date	.#	1.0
+"1980-01-01"^^xsd:date	owl:sameAs	"1980-01-01"^^xsd:date	.#	1.0
+a:org_alpha	owl:sameAs	b:q_alpha	.#	1.0
+a:e_004	owl:sameAs	b:x_444	.#	1.0
+a:e_003	owl:sameAs	b:x_305	.#	1.0
+a:dangling_source	owl:sameAs	b:dangling_target	.#	0.8
+a:org_beta	owl:sameAs	b:q_beta	.#	1.0
+a:city_lake	owl:sameAs	b:q_lake	.#	1.0
+a:city_hill	owl:sameAs	b:q_hill	.#	1.0
+a:org_gamma	owl:sameAs	b:q_gamma	.#	1.0
+a:e_001	owl:sameAs	b:x_710	.#	1.0
+a:e_001	owl:sameAs	b:x_220	.#	0.1
+a:e_002	owl:sameAs	b:x_710	.#	0.1
+a:e_002	owl:sameAs	b:x_220	.#	1.0
+a:city_rose	owl:sameAs	b:q_rose	.#	1.0
