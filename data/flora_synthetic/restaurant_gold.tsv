@@ -1,0 +1,16 @@
+entity	PREFIX1:Restaurant0	PREFIX2:Restaurant0
+entity	PREFIX1:Restaurant1	PREFIX2:Restaurant1
+entity	PREFIX1:Restaurant10	PREFIX2:Restaurant10
+entity	PREFIX1:Restaurant100	PREFIX2:Restaurant100
+entity	PREFIX1:Restaurant101	PREFIX2:Restaurant101
+entity	PREFIX1:Restaurant102	PREFIX2:Restaurant102
+entity	PREFIX1:Restaurant103	PREFIX2:Restaurant103
+entity	PREFIX1:Restaurant104	PREFIX2:Restaurant104
+entity	PREFIX1:Restaurant105	PREFIX2:Restaurant105
+entity	PREFIX1:Restaurant106	PREFIX2:Restaurant106
+entity	PREFIX1:Restaurant107	PREFIX2:Restaurant107
+entity	PREFIX1:Restaurant108	PREFIX2:Restaurant108
+entity	PREFIX1:Restaurant109	PREFIX2:Restaurant109
+relation	ontology_base1:has_address	ontology_base2:has_address
+relation	ontology_base1:name	ontology_base2:name
+relation	ontology_base1:phone_number	ontology_base2:phone_number

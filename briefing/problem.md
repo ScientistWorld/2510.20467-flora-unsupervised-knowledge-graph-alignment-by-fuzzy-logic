@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+The task is unsupervised alignment of two knowledge graphs: identify which entities in one graph denote the same real-world object as entities in the other graph, and identify which relations correspond across the two schemas. The setting assumes no manually provided alignment seed pairs for the main benchmark.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Knowledge graphs built by different sources often use different identifiers and relation names for the same facts. Reliable alignment lets downstream systems merge, compare, and reason over those graphs without manual curation.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system produces high-quality entity and relation correspondences while remaining unsupervised. It should perform better than simple literal or name matching and should preserve relation/schema consistency, not just recover easy same-name entities.

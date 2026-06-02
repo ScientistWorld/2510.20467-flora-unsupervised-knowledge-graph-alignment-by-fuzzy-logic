@@ -16,4 +16,11 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+    numpy==1.26.3 \
+    pandas==2.2.1 \
+    scipy==1.10.1 \
+    tqdm==4.66.1 \
+    torch==2.2.1 \
+    transformers==4.51.3 \
+    matplotlib==3.7.1

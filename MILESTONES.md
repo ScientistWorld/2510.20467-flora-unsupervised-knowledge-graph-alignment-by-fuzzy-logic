@@ -2,20 +2,13 @@
 
 **Current: none**
 
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
-
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-02 00:00] - none
+- Read the FLORA paper and identified the core unsupervised fuzzy-logic KG alignment algorithm.
+- Vendored the official FLORA implementation into `method/FLORA`.
+- Added compact tracked KG alignment benchmarks, a literal-matching baseline, and method-independent evaluation code.
+- Prepared a CPU smoke job to verify the paper method executes end-to-end and writes scored artifacts.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped. A smoke reproduction job is being submitted.

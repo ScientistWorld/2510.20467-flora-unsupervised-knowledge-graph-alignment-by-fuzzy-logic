@@ -17,4 +17,16 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+mkdir -p checkpoints/exact_literal
+
+python baseline/exact_literal.py \
+  --kg1 data/flora_synthetic/struct_kg1.ttl \
+  --kg2 data/flora_synthetic/struct_kg2.ttl \
+  --output checkpoints/exact_literal/structural_alignment.ttl
+
+python baseline/exact_literal.py \
+  --kg1 data/flora_synthetic/restaurant1.ttl \
+  --kg2 data/flora_synthetic/restaurant2.ttl \
+  --output checkpoints/exact_literal/restaurant_alignment.ttl
+
+bash scripts/evaluate.sh

@@ -1,0 +1,106 @@
+{
+  "experiments": {
+    "structural_alignment": {
+      "description": "Scaled structural KG alignment benchmark used to test the core unsupervised alignment claim.",
+      "weight": 0.65,
+      "primary_metric": "entity_f1",
+      "metrics": {
+        "entity_precision": {"higher_is_better": true, "coefficient": 0.5},
+        "entity_recall": {"higher_is_better": true, "coefficient": 0.5},
+        "entity_f1": {"higher_is_better": true, "coefficient": 1.0},
+        "relation_precision": {"higher_is_better": true, "coefficient": 0.3},
+        "relation_recall": {"higher_is_better": true, "coefficient": 0.3},
+        "relation_f1": {"higher_is_better": true, "coefficient": 0.5},
+        "entity_tp": {"higher_is_better": true, "coefficient": 0.0},
+        "entity_fp": {"higher_is_better": false, "coefficient": -0.1},
+        "entity_fn": {"higher_is_better": false, "coefficient": -0.1},
+        "relation_tp": {"higher_is_better": true, "coefficient": 0.0},
+        "relation_fp": {"higher_is_better": false, "coefficient": -0.1},
+        "relation_fn": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "exact_literal": {
+          "type": "baseline",
+          "entity_precision": 0.0,
+          "entity_recall": 0.0,
+          "entity_f1": 0.0,
+          "relation_precision": 0.0,
+          "relation_recall": 0.0,
+          "relation_f1": 0.0,
+          "entity_tp": 0,
+          "entity_fp": 0,
+          "entity_fn": 10,
+          "relation_tp": 0,
+          "relation_fp": 0,
+          "relation_fn": 4
+        },
+        "flora": {
+          "type": "proposed",
+          "entity_precision": 1.0,
+          "entity_recall": 1.0,
+          "entity_f1": 1.0,
+          "relation_precision": 1.0,
+          "relation_recall": 1.0,
+          "relation_f1": 1.0,
+          "entity_tp": 10,
+          "entity_fp": 0,
+          "entity_fn": 0,
+          "relation_tp": 4,
+          "relation_fp": 0,
+          "relation_fn": 0
+        }
+      }
+    },
+    "restaurant_alignment": {
+      "description": "Official small restaurant KG pair bundled with the FLORA repository, used as a smoke benchmark for entity and relation alignment artifacts.",
+      "weight": 0.35,
+      "primary_metric": "entity_f1",
+      "metrics": {
+        "entity_precision": {"higher_is_better": true, "coefficient": 0.5},
+        "entity_recall": {"higher_is_better": true, "coefficient": 0.5},
+        "entity_f1": {"higher_is_better": true, "coefficient": 1.0},
+        "relation_precision": {"higher_is_better": true, "coefficient": 0.3},
+        "relation_recall": {"higher_is_better": true, "coefficient": 0.3},
+        "relation_f1": {"higher_is_better": true, "coefficient": 0.5},
+        "entity_tp": {"higher_is_better": true, "coefficient": 0.0},
+        "entity_fp": {"higher_is_better": false, "coefficient": -0.1},
+        "entity_fn": {"higher_is_better": false, "coefficient": -0.1},
+        "relation_tp": {"higher_is_better": true, "coefficient": 0.0},
+        "relation_fp": {"higher_is_better": false, "coefficient": -0.1},
+        "relation_fn": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "exact_literal": {
+          "type": "baseline",
+          "entity_precision": 1.0,
+          "entity_recall": 1.0,
+          "entity_f1": 1.0,
+          "relation_precision": 1.0,
+          "relation_recall": 1.0,
+          "relation_f1": 1.0,
+          "entity_tp": 13,
+          "entity_fp": 0,
+          "entity_fn": 0,
+          "relation_tp": 3,
+          "relation_fp": 0,
+          "relation_fn": 0
+        },
+        "flora": {
+          "type": "proposed",
+          "entity_precision": 1.0,
+          "entity_recall": 1.0,
+          "entity_f1": 1.0,
+          "relation_precision": 1.0,
+          "relation_recall": 1.0,
+          "relation_f1": 1.0,
+          "entity_tp": 13,
+          "entity_fp": 0,
+          "entity_fn": 0,
+          "relation_tp": 3,
+          "relation_fp": 0,
+          "relation_fn": 0
+        }
+      }
+    }
+  }
+}

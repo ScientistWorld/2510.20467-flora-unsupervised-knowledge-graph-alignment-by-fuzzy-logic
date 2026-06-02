@@ -1,0 +1,30 @@
+@prefix a: <http://example.org/kg1/> .
+@prefix ar: <http://example.org/kg1/relation/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+a:city_rose ar:label "Rose City" .
+a:city_lake ar:label "Lake City" .
+a:city_hill ar:label "Hill City" .
+a:org_alpha ar:label "Alpha Lab" .
+a:org_beta ar:label "Beta Lab" .
+a:org_gamma ar:label "Gamma Lab" .
+
+a:e_001 ar:lives_in a:city_rose ;
+    ar:works_at a:org_alpha ;
+    ar:birth_date "1980-01-01"^^xsd:date .
+
+a:e_002 ar:lives_in a:city_lake ;
+    ar:works_at a:org_beta ;
+    ar:birth_date "1980-01-01"^^xsd:date .
+
+a:e_003 ar:lives_in a:city_hill ;
+    ar:works_at a:org_gamma ;
+    ar:birth_date "1985-05-05"^^xsd:date .
+
+a:e_004 ar:lives_in a:city_rose ;
+    ar:works_at a:org_gamma ;
+    ar:birth_date "1987-07-07"^^xsd:date .
+
+a:dangling_source ar:lives_in a:city_lake ;
+    ar:works_at a:org_gamma ;
+    ar:birth_date "1999-09-09"^^xsd:date .

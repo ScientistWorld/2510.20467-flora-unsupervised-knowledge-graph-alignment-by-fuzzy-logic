@@ -11,6 +11,8 @@ checkpoints/
 *.hdf5
 *.pkl
 *.pickle
+!data/flora_synthetic/emb/
+!data/flora_synthetic/emb/*.pkl
 *.parquet
 *.arrow
 *.tar
@@ -84,6 +86,7 @@ shared/
 .envrc
 .claude/
 .codex/
+.git-shims/
 
 # Agent-generated scaffolding files
 codex/
