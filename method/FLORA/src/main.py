@@ -145,12 +145,17 @@ if __name__ == '__main__':
     Announce.done()
 
     Announce.doing("Computing literal scores with threshold", params['init'])
-    # Precompute the literal embeddings if necessary
-    if params['embedding'] is not None and \
+    # Precompute literal embeddings only for embedding-based literal matching.
+    # The string-identity ablation uses exact string/date/number buckets and must
+    # not import HuggingFace models on offline compute nodes.
+    if params['string_identity']:
+        Announce.doing("Using identity literal matching; skipping literal embeddings")
+        Announce.done()
+    elif params['embedding'] is not None and \
         os.path.exists(os.path.join(emb_path, 'kb1.pkl')) and \
             os.path.exists(os.path.join(emb_path, 'kb2.pkl')):
-            Announce.doing("Loading precomputed literal embeddings from %s" % emb_path)
-            Announce.done()
+        Announce.doing("Loading precomputed literal embeddings from %s" % emb_path)
+        Announce.done()
     else:
         Announce.doing("PreComputing literal embeddings...")
         import literals

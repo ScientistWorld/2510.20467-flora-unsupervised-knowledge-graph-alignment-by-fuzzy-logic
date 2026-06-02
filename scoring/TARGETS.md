@@ -15,3 +15,11 @@ Tests whether a system can produce correctly formatted entity and relation align
 - **Primary metric**: entity_f1, higher is better
 - **Constraint metrics**: relation_f1 should remain high, and false positives for entities and relations should remain low
 - **How to run**: write `checkpoints/<method>/restaurant_alignment.ttl`, then run `bash scripts/evaluate.sh`
+
+## Additional: openea_dw15k_v1_without_literal_similarity
+
+Tests entity alignment on the paper's OpenEA D-W-15K-V1 benchmark using the paper's no-literal-similarity ablation setting.
+
+- **Primary metric**: f1, higher is better
+- **Constraint metrics**: false_positives and false_negatives should remain low
+- **How to run**: run `bash scripts/download.sh`, write `checkpoints/<method>/openea_dw15k_v1_without_literal_similarity.ttl`, then run `bash scripts/evaluate.sh`

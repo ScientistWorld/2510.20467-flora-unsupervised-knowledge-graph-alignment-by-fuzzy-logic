@@ -2,7 +2,7 @@
   "experiments": {
     "openea_dw15k_v1_unsupervised": {
       "description": "Paper Table 1, OpenEA D-W-15K-V1 unsupervised entity alignment.",
-      "weight": 0.2,
+      "weight": 0.15,
       "primary_metric": "f1",
       "metrics": {
         "precision": {"higher_is_better": true, "coefficient": 0.5},
@@ -26,7 +26,7 @@
     },
     "openea_dw15k_v2_unsupervised": {
       "description": "Paper Table 1, OpenEA D-W-15K-V2 unsupervised entity alignment.",
-      "weight": 0.2,
+      "weight": 0.15,
       "primary_metric": "f1",
       "metrics": {
         "precision": {"higher_is_better": true, "coefficient": 0.5},
@@ -50,7 +50,7 @@
     },
     "oaei_mem_st_overall": {
       "description": "Paper Table 3, OAEI Memory-Alpha/Star-Trek overall KG alignment.",
-      "weight": 0.15,
+      "weight": 0.125,
       "primary_metric": "overall_f1",
       "metrics": {
         "overall_precision": {"higher_is_better": true, "coefficient": 0.5},
@@ -74,7 +74,7 @@
     },
     "oaei_star_swt_overall": {
       "description": "Paper Table 3, OAEI Star-Wars/SWTOR overall KG alignment.",
-      "weight": 0.15,
+      "weight": 0.125,
       "primary_metric": "overall_f1",
       "metrics": {
         "overall_precision": {"higher_is_better": true, "coefficient": 0.5},
@@ -98,7 +98,7 @@
     },
     "structural_alignment": {
       "description": "Scaled structural KG alignment benchmark used to test the core unsupervised alignment claim.",
-      "weight": 0.2,
+      "weight": 0.15,
       "primary_metric": "entity_f1",
       "metrics": {
         "entity_precision": {"higher_is_better": true, "coefficient": 0.5},
@@ -147,9 +147,29 @@
         }
       }
     },
+    "openea_dw15k_v1_without_literal_similarity": {
+      "description": "Paper Table 4 ablation on OpenEA D-W-15K-V1 using identity literal initialization instead of embedding literal similarity.",
+      "weight": 0.225,
+      "primary_metric": "f1",
+      "metrics": {
+        "precision": {"higher_is_better": true, "coefficient": 0.5},
+        "recall": {"higher_is_better": true, "coefficient": 0.5},
+        "f1": {"higher_is_better": true, "coefficient": 1.0},
+        "false_positives": {"higher_is_better": false, "coefficient": -0.1},
+        "false_negatives": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "flora_identity": {
+          "type": "proposed",
+          "precision": 0.939,
+          "recall": 0.797,
+          "f1": 0.862
+        }
+      }
+    },
     "restaurant_alignment": {
       "description": "Official small restaurant KG pair bundled with the FLORA repository, used as a smoke benchmark for entity and relation alignment artifacts.",
-      "weight": 0.1,
+      "weight": 0.075,
       "primary_metric": "entity_f1",
       "metrics": {
         "entity_precision": {"higher_is_better": true, "coefficient": 0.5},

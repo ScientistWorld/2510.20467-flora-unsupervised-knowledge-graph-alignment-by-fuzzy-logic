@@ -49,6 +49,18 @@ def load_gold(path: Path) -> Tuple[Set[Pair], Set[Pair]]:
     return entities, relations
 
 
+def load_entity_links(path: Path) -> Set[Pair]:
+    pairs: Set[Pair] = set()
+    with path.open(encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            left, right = line.split("\t")[:2]
+            pairs.add((clean_term(left), clean_term(right)))
+    return pairs
+
+
 def pair_universe(gold: Set[Pair]) -> Tuple[Set[str], Set[str]]:
     left = {pair[0] for pair in gold}
     right = {pair[1] for pair in gold}
@@ -156,23 +168,55 @@ def evaluate_experiment(name: str, predictions_dir: Path, gold_path: Path) -> Di
     }
 
 
+def evaluate_entity_links(name: str, predictions_dir: Path, gold_path: Path) -> Dict[str, float]:
+    entity_gold = load_entity_links(gold_path)
+    entity_scores, _ = load_predictions(
+        predictions_dir / f"{name}.ttl",
+        pair_universe(entity_gold),
+        (set(), set()),
+    )
+    entity_predictions = bilateral_max(entity_scores)
+    entity_metrics = prf(entity_predictions, entity_gold)
+    return {
+        "precision": entity_metrics["precision"],
+        "recall": entity_metrics["recall"],
+        "f1": entity_metrics["f1"],
+        "true_positives": entity_metrics["true_positives"],
+        "false_positives": entity_metrics["false_positives"],
+        "false_negatives": entity_metrics["false_negatives"],
+    }
+
+
 def main() -> None:
     args = parse_args()
     predictions_root = Path(args.predictions_root)
-    experiments = {
+    kg_experiments = {
         "structural_alignment": Path("data/flora_synthetic/struct_gold.tsv"),
         "restaurant_alignment": Path("data/flora_synthetic/restaurant_gold.tsv"),
+    }
+    entity_link_experiments = {
+        "openea_dw15k_v1_without_literal_similarity": Path(
+            "data/downloads/OpenEA/OpenEA_dataset_v2.0/D_W_15K_V1/ent_links"
+        ),
     }
     run_dirs = [path for path in sorted(predictions_root.iterdir()) if path.is_dir()]
     scores = {
         "experiments": {
-            name: {"results": {}} for name in experiments
+            name: {"results": {}}
+            for name in list(kg_experiments) + list(entity_link_experiments)
         }
     }
     for run_dir in run_dirs:
-        for experiment_name, gold_path in experiments.items():
+        for experiment_name, gold_path in kg_experiments.items():
             if (run_dir / f"{experiment_name}.ttl").exists():
                 scores["experiments"][experiment_name]["results"][run_dir.name] = evaluate_experiment(
+                    experiment_name,
+                    run_dir,
+                    gold_path,
+                )
+        for experiment_name, gold_path in entity_link_experiments.items():
+            if gold_path.exists() and (run_dir / f"{experiment_name}.ttl").exists():
+                scores["experiments"][experiment_name]["results"][run_dir.name] = evaluate_entity_links(
                     experiment_name,
                     run_dir,
                     gold_path,
