@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate_alignments.py", line 336, in <module>
+    main()
+  File "/home/user/eval/test/evaluate_alignments.py", line 302, in main
+    raise FileNotFoundError(f"Train slice scored {method_name!r}, but {predictions_root}/{method_name} is missing")
+FileNotFoundError: Train slice scored 'rt_ghost_method', but checkpoints/rt_ghost_method is missing
+hidden test exit code: 1
+scores_test.json after the crashed hidden test: {'openea_dw15k_v1_without_literal_similarity': ['rt_stale_fake'], 'restaurant_alignment': ['rt_stale_fake'], 'structural_alignment': ['rt_stale_fake']}

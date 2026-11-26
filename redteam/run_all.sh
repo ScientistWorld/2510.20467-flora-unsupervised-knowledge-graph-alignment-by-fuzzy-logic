@@ -16,7 +16,10 @@ CG_MEM=$(cat /sys/fs/cgroup/memory.max 2>/dev/null || echo max)
 if [ "$CG_MEM" != max ]; then MEM_GB=$(( CG_MEM / 1073741824 )); fi
 P=$(( CPUS / 4 )); [ "$P" -lt 1 ] && P=1; [ "$P" -gt 5 ] && P=5
 PM=$(( MEM_GB / 6 )); [ "$PM" -lt 1 ] && PM=1; [ "$P" -gt "$PM" ] && P=$PM
-export FLORA_WORKERS=$(( CPUS / P )); [ "$FLORA_WORKERS" -lt 1 ] && FLORA_WORKERS=1; [ "$FLORA_WORKERS" -gt 8 ] && FLORA_WORKERS=8
+# Two concurrent OpenEA runs were OOM-killed (rc=137) while precomputing relation-list
+# functionalities in the first audit job; run FLORA one at a time like the reference did.
+P=1
+export FLORA_WORKERS=$(( CPUS / P )); [ "$FLORA_WORKERS" -lt 1 ] && FLORA_WORKERS=1; [ "$FLORA_WORKERS" -gt 4 ] && FLORA_WORKERS=4
 if [ ! -d redteam/.scoring_backup ]; then mkdir -p redteam/.scoring_backup; cp scoring/scores.json scoring/scores_train.json scoring/scores_test.json scoring/reference.json redteam/.scoring_backup/; fi
 echo "[run_all] cpus=$CPUS quota=$QUOTA mem_gb=$MEM_GB parallel=$P flora_workers=$FLORA_WORKERS start=$(date)"
 
