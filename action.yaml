@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Redteam audit: cheap shortcuts + 9 FLORA OpenEA runs (3 hash seeds, 2 weaker, 3 stronger/fix variants, seeded shortcut), each scored with scripts/evaluate_test.sh"
+notes: "Redteam audit (resume): 9 FLORA OpenEA runs sequentially (3 hash seeds, 2 weaker, 3 stronger/fix variants, seeded shortcut); cheap shortcut results already done"
