@@ -1,1 +1,0 @@
-/home/user/redteam/common.sh: line 78:   912 Killed                  python main.py --dataset OpenEA/OpenEA_dataset_v2.0/D_W_15K_V1/ "$@" --output "$OPENEA_EXP.ttl" > "$work/openea.log" 2>&1

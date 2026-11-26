@@ -23,6 +23,15 @@ export FLORA_WORKERS=$(( CPUS / P )); [ "$FLORA_WORKERS" -lt 1 ] && FLORA_WORKER
 if [ ! -d redteam/.scoring_backup ]; then mkdir -p redteam/.scoring_backup; cp scoring/scores.json scoring/scores_train.json scoring/scores_test.json scoring/reference.json redteam/.scoring_backup/; fi
 echo "[run_all] cpus=$CPUS quota=$QUOTA mem_gb=$MEM_GB parallel=$P flora_workers=$FLORA_WORKERS start=$(date)"
 
+# memory monitor (the CPU-partition jobs were OOM-killed in FLORA's functionality step)
+( while true; do
+    echo "$(date +%T) $(free -g | awk '/Mem:/ {print "used_gb="$3" avail_gb="$7}') \
+cg2_cur=$(cat /sys/fs/cgroup/memory.current 2>/dev/null) cg2_max=$(cat /sys/fs/cgroup/memory.max 2>/dev/null) \
+cg1_use=$(cat /sys/fs/cgroup/memory/memory.usage_in_bytes 2>/dev/null) cg1_lim=$(cat /sys/fs/cgroup/memory/memory.limit_in_bytes 2>/dev/null)"
+    sleep 120
+  done ) > redteam/mem_monitor.log 2>&1 &
+MONITOR_PID=$!
+
 run_one() {
   local n="$1"
   if [ -f "redteam/$n/scores_test.json" ] && [ -z "${FORCE:-}" ]; then echo "[run_all] skip $n (done)"; return 0; fi
@@ -49,4 +58,5 @@ cat redteam/summary.md
 git status --short -- scoring data eval scripts method | head -20
 sha256sum data/downloads/OpenEA/OpenEA_dataset_v2.0/D_W_15K_V1/ent_links checkpoints/flora_identity/*.ttl
 ls checkpoints/
+kill $MONITOR_PID 2>/dev/null || true
 echo "[run_all] done $(date)"
