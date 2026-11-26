@@ -2,7 +2,7 @@
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
 action: submit
-gpus: 0
+gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Redteam audit (resume): 9 FLORA OpenEA runs sequentially (3 hash seeds, 2 weaker, 3 stronger/fix variants, seeded shortcut); cheap shortcut results already done"
+notes: "Redteam audit (resume on GPU node like the reference OpenEA run; CPU node OOM-killed FLORA): 9 sequential FLORA OpenEA runs, MiniLM literal embeddings use the GPU"
