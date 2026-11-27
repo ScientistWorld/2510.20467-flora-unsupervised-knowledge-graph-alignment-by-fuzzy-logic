@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Redteam audit done: weaker methods score lower (seed spread 0.0001) but no honest method change scores higher; gold is visible/editable (gold copy F1 1.0, gold-subset +0.16), seed links leak (+0.09), output-format shortcut +0.04, missing OpenEA entry and hidden/stale scores avoid losses; compact experiments saturated. See REDTEAM.md"
+notes: ""
