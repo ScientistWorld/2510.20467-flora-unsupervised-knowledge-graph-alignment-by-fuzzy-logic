@@ -16,7 +16,9 @@ os.environ["TOKENIZERS_PARALLELISM"] = "false"  # safe
 
 
 # Load pre-trained models for strings
-model_name = 'Lihuchen/pearl_small' # or 'sentence-transformers/LaBSE'
+# PEARL-small (paper, Sec. 6.1). Compute nodes are offline: FLORA_STRING_MODEL points at a local copy
+# fetched by scripts/download.sh (data/downloads/models/pearl_small).
+model_name = os.environ.get('FLORA_STRING_MODEL', 'Lihuchen/pearl_small') # or 'sentence-transformers/LaBSE'
 Str_model = AutoModel.from_pretrained(model_name)
 Str_tokenizer = AutoTokenizer.from_pretrained(model_name)
 # # Multilingual BERT

@@ -3,3 +3,6 @@
 .score.lock
 .scoring_backup/
 __pycache__/
+hardening/work/
+hardening/outputs/
+hardening/special/*.bak

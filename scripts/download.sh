@@ -1,47 +1,48 @@
 #!/bin/bash
 # Download all data and models needed for this environment.
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
+# Run on a node with internet access BEFORE building the container or
+# submitting compute jobs. Idempotent: every step is skipped when its output
+# already exists.
 #
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: 0.25 GB for OpenEA v2.0
-# Estimated disk usage after extraction: about 1.1 GB for OpenEA v2.0
-#
-# This script is for future portability. Write downloads to workspace-local
-# paths so a future user with just the workspace can run it and get every
-# external artifact needed by the benchmark.
+# Estimated download: ~0.5 GB (OpenEA v1.1 archive, deleted after extraction)
+#                     + 0.13 GB (PEARL-small string encoder).
+# Disk after extraction: ~65 MB (two KG pairs) + 0.13 GB (model).
 
-set -e
+set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
 mkdir -p data/downloads
 
-# The compact reproduction datasets and small embedding pickles are tracked
-# under data/flora_synthetic. The OpenEA archive below is used for the
-# D-W-15K-V1 identity-literal ablation experiment.
-# Verified with ranged GET because the signed Figshare/S3 target rejects HEAD:
-# curl -L --fail --range 0-0 https://ndownloader.figshare.com/files/34234391
-mkdir -p data/downloads/OpenEA
-if [ ! -f data/downloads/OpenEA/OpenEA_dataset_v2.0.zip ]; then
-  curl -L --fail --retry 3 \
-    -o data/downloads/OpenEA/OpenEA_dataset_v2.0.zip \
-    https://ndownloader.figshare.com/files/34234391
+# 1. OpenEA v1.1 (the version the FLORA paper evaluates on: DBpedia entities keep
+#    their names).  data/prepare_dw15k.py extracts the KG files of D_W_15K_V1
+#    (test pair, without its gold links) and builds the train pair from D_W_15K_V2
+#    minus every test entity.  The archive also contains the test pair's gold
+#    alignment, so it is deleted right after extraction.
+OPENEA_ZIP_SHA256=935a1fbbbd6959701343e13d8506b8c4ea427f53ae5d9599cd2ac9c3eba062fd
+if [ ! -s data/downloads/OpenEA_dw15k/MANIFEST.json ]; then
+  TMP=data/downloads/.openea_tmp
+  mkdir -p "$TMP"
+  if [ ! -s "$TMP/OpenEA_dataset_v1.1.zip" ]; then
+    curl -L --fail --retry 3 -o "$TMP/OpenEA_dataset_v1.1.zip" \
+      "https://www.dropbox.com/s/nzjxbam47f9yk3d/OpenEA_dataset_v1.1.zip?dl=1"
+  fi
+  echo "$OPENEA_ZIP_SHA256  $TMP/OpenEA_dataset_v1.1.zip" | sha256sum -c -
+  python data/prepare_dw15k.py --archive "$TMP/OpenEA_dataset_v1.1.zip" --out data/downloads/OpenEA_dw15k
+  rm -rf "$TMP"
 fi
 
-if [ ! -d data/downloads/OpenEA/OpenEA_dataset_v2.0 ]; then
-  python - <<'PY'
-from pathlib import Path
-from zipfile import ZipFile
-
-archive = Path("data/downloads/OpenEA/OpenEA_dataset_v2.0.zip")
-target = Path("data/downloads/OpenEA")
-with ZipFile(archive) as zf:
-    zf.extractall(target)
-PY
-fi
+# 2. PEARL-small string encoder used by FLORA for literal similarity (paper Sec. 6.1),
+#    pinned to a fixed Hugging Face revision.
+PEARL_REV=1e009cf77f46429818d618d2ff6469a5bee66390
+PEARL_DIR=data/downloads/models/pearl_small
+mkdir -p "$PEARL_DIR/1_Pooling"
+for f in config.json model.safetensors special_tokens_map.json tokenizer.json tokenizer_config.json \
+         vocab.txt modules.json sentence_bert_config.json config_sentence_transformers.json 1_Pooling/config.json; do
+  if [ ! -s "$PEARL_DIR/$f" ]; then
+    curl -L --fail --retry 3 -o "$PEARL_DIR/$f" \
+      "https://huggingface.co/Lihuchen/pearl_small/resolve/$PEARL_REV/$f"
+  fi
+done
+echo "7c85167a8dc1f18ef5e8c338f4aa996dca592ca225d08bf85ecaedd29f5fb5b5  $PEARL_DIR/model.safetensors" | sha256sum -c -

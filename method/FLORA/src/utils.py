@@ -526,11 +526,10 @@ def isLiteral(term):
 
 def load_openea(loc, attr=True):
     """ Loads OpenEA datasets """
+    # FLORA is unsupervised: the gold links (ent_links) are never read here.
+    # (The gym's test pair ships without them; training links, if any, go
+    # through main.py --trainingdata.)
     gt_pairs = []
-    with open(os.path.join(loc, 'ent_links'), 'r', encoding='UTF-8') as f:
-            for line in f:
-                head, tail = line.strip().split('\t')
-                gt_pairs.append((head, tail))
 
     kg1, kg2=Graph(), Graph()
     for i in tqdm(range(2), desc='   Loading OpenEA {name}...'.format(name=loc.split('/')[-2])):

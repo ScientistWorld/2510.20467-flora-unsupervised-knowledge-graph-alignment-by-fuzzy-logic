@@ -40,7 +40,7 @@ def get_params():
     parser.add_argument('--alpha', type=float, default=3.0, help='Benefit of doubt factor for calculating subrelation scores')
     parser.add_argument('--init', type=float, default=0.7, help='Initial literal similarity threshold')
     parser.add_argument('--gramN', type=int, default=100, help='The maximum number of evidences to consider for each entity during alignment')
-    parser.add_argument('--functionalityGramN', type=int, default=4, help='Maximum relation-list length for precomputing global functionality')
+    parser.add_argument('--functionalityGramN', type=int, default=2, help='Maximum relation-list length for precomputing global functionality (official FLORA code: [1, 2])')
     parser.add_argument('--epsilon', type=float, default=0.01, help='Convergence threshold')
     parser.add_argument('--output', type=str, default='results.ttl', help='Output file name')
     parser.add_argument('--embedding', type=str, default=None, help='Embedding folder path for the input two KGs, e.g., emb/D_W_15K_V2/')

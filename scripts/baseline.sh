@@ -1,32 +1,18 @@
 #!/bin/bash
-# Run a baseline method from the paper.
-#
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
-#
-# Usage:
-#   bash scripts/baseline.sh <name>
+# Run the simple baselines on both KG pairs:
+#   literal_overlap       brute-force pair scoring by shared attribute values
+#   literal_overlap_1hop  the same plus one untyped neighbour-voting step
+# Outputs: checkpoints/<baseline>/dw15k_alignment/{train,test}.tsv
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-mkdir -p checkpoints/exact_literal
-
-python baseline/exact_literal.py \
-  --kg1 data/flora_synthetic/struct_kg1.ttl \
-  --kg2 data/flora_synthetic/struct_kg2.ttl \
-  --output checkpoints/exact_literal/structural_alignment.ttl
-
-python baseline/exact_literal.py \
-  --kg1 data/flora_synthetic/restaurant1.ttl \
-  --kg2 data/flora_synthetic/restaurant2.ttl \
-  --output checkpoints/exact_literal/restaurant_alignment.ttl
+for SPLIT in train test; do
+  python baseline/literal_overlap.py --pair data/downloads/OpenEA_dw15k/${SPLIT} \
+    --out checkpoints/literal_overlap/dw15k_alignment/${SPLIT}.tsv --hops 0
+  python baseline/literal_overlap.py --pair data/downloads/OpenEA_dw15k/${SPLIT} \
+    --out checkpoints/literal_overlap_1hop/dw15k_alignment/${SPLIT}.tsv --hops 1
+done
 
 bash scripts/evaluate.sh

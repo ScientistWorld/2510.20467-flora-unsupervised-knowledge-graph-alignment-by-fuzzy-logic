@@ -1,77 +1,32 @@
 {
+  "_diagnostics": {
+    "dw15k_alignment": {
+      "literal_overlap": {
+        "correct_links": 6313,
+        "gold_links": 11864,
+        "predicted_links": 6384,
+        "status": "ok"
+      },
+      "literal_overlap_1hop": {
+        "correct_links": 7622,
+        "gold_links": 11864,
+        "predicted_links": 7700,
+        "status": "ok"
+      }
+    }
+  },
   "experiments": {
-    "openea_dw15k_v1_without_literal_similarity": {
+    "dw15k_alignment": {
       "results": {
-        "flora_identity": {
-          "f1": 0.788284636802594,
-          "false_negatives": 3817,
-          "false_positives": 2190,
-          "precision": 0.8362371943468182,
-          "recall": 0.7455333333333334
-        }
-      }
-    },
-    "restaurant_alignment": {
-      "results": {
-        "exact_literal": {
-          "entity_f1": 0.375,
-          "entity_fn": 10,
-          "entity_fp": 0,
-          "entity_precision": 1.0,
-          "entity_recall": 0.23076923076923078,
-          "entity_tp": 3,
-          "relation_f1": 0.0,
-          "relation_fn": 3,
-          "relation_fp": 0,
-          "relation_precision": 0.0,
-          "relation_recall": 0.0,
-          "relation_tp": 0
+        "literal_overlap": {
+          "f1": 0.6919114423498466,
+          "precision": 0.9888784461152882,
+          "recall": 0.5321139581928523
         },
-        "flora": {
-          "entity_f1": 1.0,
-          "entity_fn": 0,
-          "entity_fp": 0,
-          "entity_precision": 1.0,
-          "entity_recall": 1.0,
-          "entity_tp": 13,
-          "relation_f1": 1.0,
-          "relation_fn": 0,
-          "relation_fp": 0,
-          "relation_precision": 1.0,
-          "relation_recall": 1.0,
-          "relation_tp": 3
-        }
-      }
-    },
-    "structural_alignment": {
-      "results": {
-        "exact_literal": {
-          "entity_f1": 0.9090909090909091,
-          "entity_fn": 0,
-          "entity_fp": 2,
-          "entity_precision": 0.8333333333333334,
-          "entity_recall": 1.0,
-          "entity_tp": 10,
-          "relation_f1": 0.0,
-          "relation_fn": 4,
-          "relation_fp": 0,
-          "relation_precision": 0.0,
-          "relation_recall": 0.0,
-          "relation_tp": 0
-        },
-        "flora": {
-          "entity_f1": 1.0,
-          "entity_fn": 0,
-          "entity_fp": 0,
-          "entity_precision": 1.0,
-          "entity_recall": 1.0,
-          "entity_tp": 10,
-          "relation_f1": 1.0,
-          "relation_fn": 0,
-          "relation_fp": 0,
-          "relation_precision": 1.0,
-          "relation_recall": 1.0,
-          "relation_tp": 4
+        "literal_overlap_1hop": {
+          "f1": 0.7791862604784296,
+          "precision": 0.9898701298701299,
+          "recall": 0.6424477410654079
         }
       }
     }

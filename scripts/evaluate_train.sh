@@ -1,8 +1,9 @@
 #!/bin/bash
-# Visible train-slice evaluator. It mirrors scripts/evaluate.sh by reading
-# method-produced alignment files under checkpoints/ and writing a score JSON.
+# Visible train-split evaluator. No arguments: scores every method directory
+# under checkpoints/ on the train KG pair and writes scoring/scores_train.json.
+# A method without a train output is scored as a failed run (0 on every metric).
 
-set -e
+set -euo pipefail
 
 cd /home/user
 

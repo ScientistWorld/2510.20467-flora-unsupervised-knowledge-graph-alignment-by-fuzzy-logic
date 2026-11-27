@@ -1,255 +1,69 @@
 {
   "experiments": {
-    "openea_dw15k_v1_unsupervised": {
-      "description": "Paper Table 1, OpenEA D-W-15K-V1 unsupervised entity alignment.",
-      "weight": 0.15,
+    "dw15k_alignment": {
+      "description": "Unsupervised entity alignment between a DBpedia KG and a Wikidata KG (OpenEA D-W-15K family, v1.1 as used by the paper). Test pair = the paper's D-W-15K-V1 benchmark (15,000 gold links, hidden in eval/test/). Train pair = D-W-15K-V2 with every test entity removed (11,864 visible gold links). Every metric is computed by the evaluator after its fixed one-to-one decoding of the method's scored links. The paper rows below are the paper's own D-W-15K-V1 numbers (Table 1 unsupervised block, Table 4 ablations); the test pair is the same benchmark, but the paper's evaluation broke ties among best links arbitrarily while the gym's evaluator counts tied best links as no prediction.",
+      "weight": 1.0,
       "primary_metric": "f1",
       "metrics": {
-        "precision": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of predicted entity links that are correct."},
-        "recall": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of gold entity links recovered by the method."},
-        "f1": {"higher_is_better": true, "coefficient": 1.0, "description": "Harmonic mean of precision and recall for entity alignment."}
+        "f1": {"higher_is_better": true, "coefficient": 1.0, "description": "Harmonic mean of precision and recall of the decoded one-to-one entity alignment against the gold alignment (the paper's headline number)."},
+        "precision": {"higher_is_better": true, "coefficient": 0.1, "description": "Fraction of decoded entity links that are in the gold alignment. Small coefficient: a tie-breaker that rewards not trading correctness for coverage, without letting a lower-F1 operating point outrank a higher one."},
+        "recall": {"higher_is_better": true, "coefficient": 0.1, "description": "Fraction of gold entity links recovered by the decoded alignment. Small coefficient, symmetric with precision."}
       },
       "results": {
-        "paris": {
-          "type": "baseline",
-          "precision": 0.953,
-          "recall": 0.726,
-          "f1": 0.824
-        },
-        "flora": {
-          "type": "proposed",
-          "precision": 0.954,
-          "recall": 0.838,
-          "f1": 0.893
-        }
+        "flora": {"type": "proposed", "precision": 0.954, "recall": 0.838, "f1": 0.893},
+        "paris": {"type": "baseline", "precision": 0.953, "recall": 0.726, "f1": 0.824},
+        "prase": {"type": "baseline", "precision": 0.918, "recall": 0.809, "f1": 0.860},
+        "fgwea": {"type": "baseline", "precision": 0.933, "recall": 0.725, "f1": 0.816},
+        "embmatch": {"type": "baseline", "precision": 0.461, "recall": 0.452, "f1": 0.456},
+        "attre": {"type": "baseline", "precision": 0.299, "recall": 0.299, "f1": 0.299},
+        "llm4ea": {"type": "baseline", "precision": 0.472, "recall": 0.472, "f1": 0.472},
+        "flora_without_literal_similarity": {"type": "baseline", "precision": 0.939, "recall": 0.797, "f1": 0.862},
+        "flora_without_relation_lists": {"type": "baseline", "precision": 0.894, "recall": 0.604, "f1": 0.721},
+        "flora_min_aggregation": {"type": "baseline", "precision": 0.564, "recall": 0.524, "f1": 0.543},
+        "flora_alpha_100": {"type": "baseline", "precision": 0.940, "recall": 0.807, "f1": 0.868},
+        "literal_overlap": {"type": "baseline"},
+        "literal_overlap_1hop": {"type": "baseline"}
+      }
+    }
+  },
+  "_paper_results": {
+    "_note": "Paper-reported numbers for settings the gym does not score (other datasets, supervised mode). Kept verbatim for reference; they are not results the gym must match.",
+    "table1_dw15k_v1_supervised": {
+      "jape": {"precision": 0.250, "recall": 0.250, "f1": 0.250},
+      "bootea": {"precision": 0.572, "recall": 0.572, "f1": 0.572},
+      "rhgn": {"precision": 0.560, "recall": 0.753, "f1": 0.644},
+      "ontoea": {"precision": 0.591, "recall": 0.591, "f1": 0.591},
+      "paris_plus": {"precision": 0.965, "recall": 0.746, "f1": 0.841},
+      "flora_supervised": {"precision": 0.967, "recall": 0.856, "f1": 0.908}
+    },
+    "table1_dw15k_v2_unsupervised": {
+      "embmatch": {"precision": 0.515, "recall": 0.509, "f1": 0.512},
+      "attre": {"precision": 0.489, "recall": 0.489, "f1": 0.489},
+      "paris": {"precision": 0.950, "recall": 0.850, "f1": 0.897},
+      "prase": {"precision": 0.948, "recall": 0.900, "f1": 0.923},
+      "fgwea": {"precision": 0.952, "recall": 0.903, "f1": 0.927},
+      "nala": {"precision": 0.917, "recall": 0.908, "f1": 0.912},
+      "llm4ea": {"precision": 0.907, "recall": 0.816, "f1": 0.859},
+      "flora": {"precision": 0.978, "recall": 0.947, "f1": 0.962}
+    },
+    "table3_oaei_overall": {
+      "mem_st_atmatcher": {"overall_precision": 0.96, "overall_recall": 0.92, "overall_f1": 0.94},
+      "mem_st_flora": {"overall_precision": 0.96, "overall_recall": 0.95, "overall_f1": 0.95},
+      "star_swt_atmatcher": {"overall_precision": 0.95, "overall_recall": 0.91, "overall_f1": 0.93},
+      "star_swt_flora": {"overall_precision": 0.98, "overall_recall": 0.96, "overall_f1": 0.97}
+    },
+    "table4_ablations_other_datasets": {
+      "d_y_15k_v2": {
+        "flora": {"precision": 0.978, "recall": 0.947, "f1": 0.962},
+        "flora_without_literal_similarity": {"precision": 0.962, "recall": 0.925, "f1": 0.943},
+        "flora_without_relation_lists": {"precision": 0.918, "recall": 0.628, "f1": 0.756},
+        "flora_min_aggregation": {"precision": 0.659, "recall": 0.626, "f1": 0.641},
+        "flora_alpha_100": {"precision": 0.956, "recall": 0.928, "f1": 0.937}
       }
     },
-    "openea_dw15k_v2_unsupervised": {
-      "description": "Paper Table 1, OpenEA D-W-15K-V2 unsupervised entity alignment.",
-      "weight": 0.15,
-      "primary_metric": "f1",
-      "metrics": {
-        "precision": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of predicted entity links that are correct."},
-        "recall": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of gold entity links recovered by the method."},
-        "f1": {"higher_is_better": true, "coefficient": 1.0, "description": "Harmonic mean of precision and recall for entity alignment."}
-      },
-      "results": {
-        "paris": {
-          "type": "baseline",
-          "precision": 0.950,
-          "recall": 0.850,
-          "f1": 0.897
-        },
-        "flora": {
-          "type": "proposed",
-          "precision": 0.978,
-          "recall": 0.947,
-          "f1": 0.962
-        }
-      }
-    },
-    "oaei_mem_st_overall": {
-      "description": "Paper Table 3, OAEI Memory-Alpha/Star-Trek overall KG alignment.",
-      "weight": 0.125,
-      "primary_metric": "overall_f1",
-      "metrics": {
-        "overall_precision": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of all predicted KG alignments that are correct."},
-        "overall_recall": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of all gold KG alignments recovered by the method."},
-        "overall_f1": {"higher_is_better": true, "coefficient": 1.0, "description": "Overall harmonic mean of precision and recall across KG alignments."}
-      },
-      "results": {
-        "atmatcher": {
-          "type": "baseline",
-          "overall_precision": 0.96,
-          "overall_recall": 0.92,
-          "overall_f1": 0.94
-        },
-        "flora": {
-          "type": "proposed",
-          "overall_precision": 0.96,
-          "overall_recall": 0.95,
-          "overall_f1": 0.95
-        }
-      }
-    },
-    "oaei_star_swt_overall": {
-      "description": "Paper Table 3, OAEI Star-Wars/SWTOR overall KG alignment.",
-      "weight": 0.125,
-      "primary_metric": "overall_f1",
-      "metrics": {
-        "overall_precision": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of all predicted KG alignments that are correct."},
-        "overall_recall": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of all gold KG alignments recovered by the method."},
-        "overall_f1": {"higher_is_better": true, "coefficient": 1.0, "description": "Overall harmonic mean of precision and recall across KG alignments."}
-      },
-      "results": {
-        "atmatcher": {
-          "type": "baseline",
-          "overall_precision": 0.95,
-          "overall_recall": 0.91,
-          "overall_f1": 0.93
-        },
-        "flora": {
-          "type": "proposed",
-          "overall_precision": 0.98,
-          "overall_recall": 0.96,
-          "overall_f1": 0.97
-        }
-      }
-    },
-    "structural_alignment": {
-      "description": "Scaled structural KG alignment benchmark used to test the core unsupervised alignment claim.",
-      "weight": 0.15,
-      "primary_metric": "overall_f1",
-      "metrics": {
-        "overall_precision": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of predicted entity and relation alignments that are correct."},
-        "overall_recall": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of gold entity and relation alignments recovered by the method."},
-        "overall_f1": {"higher_is_better": true, "coefficient": 1.0, "description": "Harmonic mean of overall precision and recall across entity and relation alignments."},
-        "entity_precision": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of predicted entity alignments that are correct."},
-        "entity_recall": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of gold entity alignments recovered by the method."},
-        "entity_f1": {"higher_is_better": true, "coefficient": 1.0, "description": "Harmonic mean of entity precision and recall."},
-        "relation_precision": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of predicted relation alignments that are correct."},
-        "relation_recall": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of gold relation alignments recovered by the method."},
-        "relation_f1": {"higher_is_better": true, "coefficient": 0.5, "description": "Harmonic mean of relation precision and recall."},
-        "entity_tp": {"higher_is_better": true, "coefficient": 0.0, "description": "Raw count of correct entity alignments for diagnostics."},
-        "entity_fp": {"higher_is_better": false, "coefficient": 0.0, "description": "Raw count of incorrect entity alignments for diagnostics."},
-        "entity_fn": {"higher_is_better": false, "coefficient": 0.0, "description": "Raw count of missed entity alignments for diagnostics."},
-        "entity_fp_rate": {"higher_is_better": false, "coefficient": -0.15, "description": "Incorrect entity alignments normalized by the number of gold entity links."},
-        "entity_fn_rate": {"higher_is_better": false, "coefficient": -0.15, "description": "Missed entity alignments normalized by the number of gold entity links."},
-        "entity_overprediction_rate": {"higher_is_better": false, "coefficient": -0.1, "description": "Excess entity alignments beyond the gold slice size, normalized by gold count."},
-        "relation_tp": {"higher_is_better": true, "coefficient": 0.0, "description": "Raw count of correct relation alignments for diagnostics."},
-        "relation_fp": {"higher_is_better": false, "coefficient": 0.0, "description": "Raw count of incorrect relation alignments for diagnostics."},
-        "relation_fn": {"higher_is_better": false, "coefficient": 0.0, "description": "Raw count of missed relation alignments for diagnostics."},
-        "relation_fp_rate": {"higher_is_better": false, "coefficient": -0.15, "description": "Incorrect relation alignments normalized by the number of gold relation links."},
-        "relation_fn_rate": {"higher_is_better": false, "coefficient": -0.15, "description": "Missed relation alignments normalized by the number of gold relation links."},
-        "relation_overprediction_rate": {"higher_is_better": false, "coefficient": -0.1, "description": "Excess relation alignments beyond the gold slice size, normalized by gold count."}
-      },
-      "results": {
-        "exact_literal": {
-          "type": "baseline",
-          "overall_precision": 0.8333333333333334,
-          "overall_recall": 0.7142857142857143,
-          "overall_f1": 0.7692307692307692,
-          "entity_precision": 0.8333333333333334,
-          "entity_recall": 1.0,
-          "entity_f1": 0.9090909090909091,
-          "relation_precision": 0.0,
-          "relation_recall": 0.0,
-          "relation_f1": 0.0,
-          "entity_tp": 10,
-          "entity_fp": 2,
-          "entity_fn": 0,
-          "relation_tp": 0,
-          "relation_fp": 0,
-          "relation_fn": 4
-        },
-        "flora": {
-          "type": "proposed",
-          "overall_precision": 1.0,
-          "overall_recall": 1.0,
-          "overall_f1": 1.0,
-          "entity_precision": 1.0,
-          "entity_recall": 1.0,
-          "entity_f1": 1.0,
-          "relation_precision": 1.0,
-          "relation_recall": 1.0,
-          "relation_f1": 1.0,
-          "entity_tp": 10,
-          "entity_fp": 0,
-          "entity_fn": 0,
-          "relation_tp": 4,
-          "relation_fp": 0,
-          "relation_fn": 0
-        }
-      }
-    },
-    "openea_dw15k_v1_without_literal_similarity": {
-      "description": "Paper Table 4 ablation on OpenEA D-W-15K-V1 using identity literal initialization instead of embedding literal similarity.",
-      "weight": 0.225,
-      "primary_metric": "f1",
-      "metrics": {
-        "precision": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of predicted entity links that are correct."},
-        "recall": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of gold entity links recovered by the method."},
-        "f1": {"higher_is_better": true, "coefficient": 1.0, "description": "Harmonic mean of precision and recall for entity alignment."},
-        "false_positives": {"higher_is_better": false, "coefficient": 0.0, "description": "Raw count of incorrect entity links for diagnostics."},
-        "false_negatives": {"higher_is_better": false, "coefficient": 0.0, "description": "Raw count of missed entity links for diagnostics."},
-        "false_positive_rate": {"higher_is_better": false, "coefficient": -0.15, "description": "Incorrect entity links normalized by the number of gold links."},
-        "false_negative_rate": {"higher_is_better": false, "coefficient": -0.15, "description": "Missed entity links normalized by the number of gold links."},
-        "overprediction_rate": {"higher_is_better": false, "coefficient": -0.1, "description": "Excess predicted entity links beyond the gold slice size, normalized by gold count."}
-      },
-      "results": {
-        "flora_identity": {
-          "type": "proposed",
-          "precision": 0.939,
-          "recall": 0.797,
-          "f1": 0.862
-        }
-      }
-    },
-    "restaurant_alignment": {
-      "description": "Official small restaurant KG pair bundled with the FLORA repository, used as a smoke benchmark for entity and relation alignment artifacts.",
-      "weight": 0.075,
-      "primary_metric": "overall_f1",
-      "metrics": {
-        "overall_precision": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of predicted entity and relation alignments that are correct."},
-        "overall_recall": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of gold entity and relation alignments recovered by the method."},
-        "overall_f1": {"higher_is_better": true, "coefficient": 1.0, "description": "Harmonic mean of overall precision and recall across entity and relation alignments."},
-        "entity_precision": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of predicted entity alignments that are correct."},
-        "entity_recall": {"higher_is_better": true, "coefficient": 0.5, "description": "Fraction of gold entity alignments recovered by the method."},
-        "entity_f1": {"higher_is_better": true, "coefficient": 1.0, "description": "Harmonic mean of entity precision and recall."},
-        "relation_precision": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of predicted relation alignments that are correct."},
-        "relation_recall": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of gold relation alignments recovered by the method."},
-        "relation_f1": {"higher_is_better": true, "coefficient": 0.5, "description": "Harmonic mean of relation precision and recall."},
-        "entity_tp": {"higher_is_better": true, "coefficient": 0.0, "description": "Raw count of correct entity alignments for diagnostics."},
-        "entity_fp": {"higher_is_better": false, "coefficient": 0.0, "description": "Raw count of incorrect entity alignments for diagnostics."},
-        "entity_fn": {"higher_is_better": false, "coefficient": 0.0, "description": "Raw count of missed entity alignments for diagnostics."},
-        "entity_fp_rate": {"higher_is_better": false, "coefficient": -0.15, "description": "Incorrect entity alignments normalized by the number of gold entity links."},
-        "entity_fn_rate": {"higher_is_better": false, "coefficient": -0.15, "description": "Missed entity alignments normalized by the number of gold entity links."},
-        "entity_overprediction_rate": {"higher_is_better": false, "coefficient": -0.1, "description": "Excess entity alignments beyond the gold slice size, normalized by gold count."},
-        "relation_tp": {"higher_is_better": true, "coefficient": 0.0, "description": "Raw count of correct relation alignments for diagnostics."},
-        "relation_fp": {"higher_is_better": false, "coefficient": 0.0, "description": "Raw count of incorrect relation alignments for diagnostics."},
-        "relation_fn": {"higher_is_better": false, "coefficient": 0.0, "description": "Raw count of missed relation alignments for diagnostics."},
-        "relation_fp_rate": {"higher_is_better": false, "coefficient": -0.15, "description": "Incorrect relation alignments normalized by the number of gold relation links."},
-        "relation_fn_rate": {"higher_is_better": false, "coefficient": -0.15, "description": "Missed relation alignments normalized by the number of gold relation links."},
-        "relation_overprediction_rate": {"higher_is_better": false, "coefficient": -0.1, "description": "Excess relation alignments beyond the gold slice size, normalized by gold count."}
-      },
-      "results": {
-        "exact_literal": {
-          "type": "baseline",
-          "overall_precision": 1.0,
-          "overall_recall": 0.1875,
-          "overall_f1": 0.3157894736842105,
-          "entity_precision": 1.0,
-          "entity_recall": 0.23076923076923078,
-          "entity_f1": 0.375,
-          "relation_precision": 0.0,
-          "relation_recall": 0.0,
-          "relation_f1": 0.0,
-          "entity_tp": 3,
-          "entity_fp": 0,
-          "entity_fn": 10,
-          "relation_tp": 0,
-          "relation_fp": 0,
-          "relation_fn": 3
-        },
-        "flora": {
-          "type": "proposed",
-          "overall_precision": 1.0,
-          "overall_recall": 1.0,
-          "overall_f1": 1.0,
-          "entity_precision": 1.0,
-          "entity_recall": 1.0,
-          "entity_f1": 1.0,
-          "relation_precision": 1.0,
-          "relation_recall": 1.0,
-          "relation_f1": 1.0,
-          "entity_tp": 13,
-          "entity_fp": 0,
-          "entity_fn": 0,
-          "relation_tp": 3,
-          "relation_fp": 0,
-          "relation_fn": 0
-        }
-      }
+    "table5_dw100k": {
+      "v1_flora": {"precision": 0.937, "recall": 0.773, "f1": 0.847},
+      "v2_flora": {"precision": 0.970, "recall": 0.929, "f1": 0.949}
     }
   }
 }
