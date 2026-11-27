@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Redteam audit (resume on GPU node like the reference OpenEA run; CPU node OOM-killed FLORA): 9 sequential FLORA OpenEA runs, MiniLM literal embeddings use the GPU"
+notes: "Redteam audit resume after worker-node loss: remaining 4 FLORA OpenEA runs (MiniLM literal similarity, official functionality grams, seeded shortcut, epsilon 0.001); finished runs are skipped"
