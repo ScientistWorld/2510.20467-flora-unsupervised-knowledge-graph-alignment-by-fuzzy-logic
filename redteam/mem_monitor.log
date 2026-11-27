@@ -1,108 +1,92 @@
 redteam/run_all.sh: line 30: free: command not found
-20:43:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:06:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-20:45:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:08:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-20:47:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:10:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-20:49:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:12:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-20:51:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:14:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-20:53:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:16:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-20:55:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:18:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-20:57:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:20:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-20:59:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:22:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:01:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:24:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:03:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:26:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:05:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:28:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:07:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:30:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:09:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:32:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:11:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:34:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:13:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:36:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:15:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:38:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:17:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:40:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:19:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:42:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:21:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:44:39  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:23:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:46:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:25:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:48:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:27:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:50:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:29:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:52:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:31:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:54:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:33:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:56:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:35:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+13:58:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:37:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:00:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:39:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:02:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:41:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:04:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:43:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:06:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:45:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:08:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:47:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:10:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:49:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:12:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:51:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:14:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:53:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:16:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:55:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:18:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:57:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:20:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-21:59:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:22:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-22:01:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:24:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-22:03:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:26:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-22:05:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:28:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-22:07:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:30:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-22:09:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:32:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-22:11:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:34:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
 redteam/run_all.sh: line 30: free: command not found
-22:13:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
-redteam/run_all.sh: line 30: free: command not found
-22:15:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
-redteam/run_all.sh: line 30: free: command not found
-22:17:56  cg2_cur= cg2_max= cg1_use= cg1_lim=
-redteam/run_all.sh: line 30: free: command not found
-22:19:57  cg2_cur= cg2_max= cg1_use= cg1_lim=
-redteam/run_all.sh: line 30: free: command not found
-22:21:57  cg2_cur= cg2_max= cg1_use= cg1_lim=
-redteam/run_all.sh: line 30: free: command not found
-22:23:57  cg2_cur= cg2_max= cg1_use= cg1_lim=
-redteam/run_all.sh: line 30: free: command not found
-22:25:57  cg2_cur= cg2_max= cg1_use= cg1_lim=
-redteam/run_all.sh: line 30: free: command not found
-22:27:57  cg2_cur= cg2_max= cg1_use= cg1_lim=
-redteam/run_all.sh: line 30: free: command not found
-22:29:57  cg2_cur= cg2_max= cg1_use= cg1_lim=
+14:36:40  cg2_cur= cg2_max= cg1_use= cg1_lim=
