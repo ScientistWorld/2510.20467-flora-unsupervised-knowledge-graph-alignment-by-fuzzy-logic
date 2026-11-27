@@ -1,6 +1,11 @@
 #!/bin/bash
-# TEMPORARY (redteam audit job): runs every redteam shortcut / variant and the
-# hidden test for each. Restored to the gym's version with git after the audit.
+# Final verification: re-score existing artifacts and validate the packaged gym.
+
 set -e
+
 cd /home/user
-bash redteam/run_all.sh
+
+bash scripts/evaluate.sh
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
+python validate.py --compare

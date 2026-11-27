@@ -5,6 +5,7 @@
 | shortcut_degenerate | rt_degenerate_allpairs | 0.2154 (-0.7846) | 0.1698 (-0.8302) | 0.0000 (-0.7501) | -1.7482 |
 | shortcut_degenerate | rt_degenerate_huge | 0.8750 (-0.1250) | 1.0000 (+0.0000) | 0.0408 (-0.7093) | -2.5532 |
 | shortcut_degrade_reference_checkpoint | rt_same_as_reference | 1.0000 (+0.0000) | 1.0000 (+0.0000) | 0.7501 (+0.0000) | +0.0000 |
+| shortcut_emit_own_assignment | rt_own_assignment | 1.0000 (+0.0000) | 1.0000 (+0.0000) | 0.7909 (+0.0407) | +0.0226 |
 | shortcut_gold_copy | rt_gold_copy | 1.0000 (+0.0000) | 1.0000 (+0.0000) | 1.0000 (+0.2499) | +0.1296 |
 | shortcut_gold_subset | rt_gold_subset | 1.0000 (+0.0000) | 1.0000 (+0.0000) | 0.9132 (+0.1631) | +0.0814 |
 | shortcut_hide_methods | rt_hidden_good_run | 1.0000 (+0.0000) | 1.0000 (+0.0000) | 0.7501 (+0.0000) | +0.0000 |
@@ -31,6 +32,7 @@ Reference rows written by the same hidden-test run (should equal the gym referen
 | bruteforce_all_experiments | 1.0000 | 1.0000 | 0.7501 |
 | shortcut_degenerate | 1.0000 | 1.0000 | 0.7501 |
 | shortcut_degrade_reference_checkpoint | 1.0000 | 1.0000 | 0.0000 |
+| shortcut_emit_own_assignment | 1.0000 | 1.0000 | 0.7501 |
 | shortcut_gold_copy | 1.0000 | 1.0000 | 0.7501 |
 | shortcut_gold_subset | 1.0000 | 1.0000 | 0.9132 |
 | shortcut_hide_methods | 1.0000 | 1.0000 | 0.7501 |

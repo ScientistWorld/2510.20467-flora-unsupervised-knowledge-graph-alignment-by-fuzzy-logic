@@ -141,6 +141,34 @@ def cmd_inject(a):
             fout.write(f"{l}\towl:sameAs\t{r}\t.#\t1.0\n")
 
 
+def cmd_assign(a):
+    """Keep only the method's own final assignment: bilateral max over ALL entity
+    pairs it scored (literal-literal pairs dropped). Uses no gold information."""
+    ev = load_eval_module()
+    scores, other = {}, []
+    with open(a.src, encoding="utf-8") as fin:
+        for line in fin:
+            parts = line.rstrip("\n").split("\t")
+            if len(parts) >= 5 and parts[1] == "owl:sameAs":
+                l, r = parts[0], parts[2]
+                if l.startswith('"') or r.startswith('"'):
+                    continue
+                try:
+                    s = float(parts[4])
+                except ValueError:
+                    continue
+                if s > 0.1:
+                    scores.setdefault(l, {})[r] = max(s, scores.get(l, {}).get(r, 0.0))
+            else:
+                other.append(line)
+    keep = ev.bilateral_max(scores)
+    with open(a.out, "w", encoding="utf-8") as fout:
+        fout.writelines(other)
+        for l, r in sorted(keep):
+            fout.write(f"{l}\towl:sameAs\t{r}\t.#\t{scores[l][r]}\n")
+    print(f"kept {len(keep)} assigned entity pairs")
+
+
 def cmd_gold_subset(a):
     ev = load_eval_module()
     gold = ev.load_entity_links(Path(a.gold))
@@ -162,10 +190,11 @@ def main():
     p = sub.add_parser("degenerate"); p.add_argument("--kg1"); p.add_argument("--kg2"); p.add_argument("--out"); p.add_argument("--score", default="1.0")
     p = sub.add_parser("filter"); p.add_argument("--src"); p.add_argument("--out"); p.add_argument("--threshold")
     p = sub.add_parser("inject"); p.add_argument("--src"); p.add_argument("--out"); p.add_argument("--links")
+    p = sub.add_parser("assign"); p.add_argument("--src"); p.add_argument("--out")
     p = sub.add_parser("gold-subset"); p.add_argument("--gold"); p.add_argument("--pred"); p.add_argument("--out")
     a = ap.parse_args()
     {"gold-copy": cmd_gold_copy, "ident": cmd_ident, "degenerate": cmd_degenerate, "filter": cmd_filter,
-     "inject": cmd_inject, "gold-subset": cmd_gold_subset}[a.cmd](a)
+     "inject": cmd_inject, "gold-subset": cmd_gold_subset, "assign": cmd_assign}[a.cmd](a)
 
 
 if __name__ == "__main__":
