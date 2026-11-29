@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: secondary_claims
-notes: "Hardening job (CPU, resumable): FLORA reference (official settings, PEARL-small) on OpenEA v1.1 D-W-15K test/train pairs, baselines, 5 FLORA variants (noise, pseudo-seeds, 3 weaker), cheap variants and shortcuts through the hidden test, reference-only score files + validate."
+notes: "Hardened gym: paper's D-W-15K-V1 (v1.1, hidden gold) test, disjoint train pair; FLORA reference at paper settings F1 0.898 (paper 0.893); better variant +0.0049 (CI excludes 0), ablations/baselines lower, all REDTEAM shortcuts closed except public-gold download (grader) — see HARDENING.md."

@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-11-29 14:20] - secondary_claims
+- Hardening (iteration 11): the gym now scores the paper's own full-scale benchmark, OpenEA v1.1 D-W-15K-V1 (15,000 gold links hidden in `eval/test/`), with a disjoint D-W-15K-V2 train pair; the saturated toy experiments and the v2.0 identity-ablation slice were removed.
+- Reference = official FLORA at the paper's settings (PEARL-small, α=3, θ_s=0.7, θ_e=0.1, ε=0.01, functionality lists 1-2): test P 0.973 / R 0.833 / F1 0.898 (paper 0.954 / 0.838 / 0.893); train F1 0.949.
+- Paper ablations reproduce in the paper's direction on the test pair: identity literals F1 0.869 (paper 0.862), no relation lists 0.814 (paper 0.721); baselines 0.735 / 0.653. Details in `HARDENING.md`.
+
 ### [2026-06-02 12:20] - secondary_claims
 - Final verification confirmed the existing `secondary_claims` milestone is supported by the compact KG results and the scored OpenEA D-W-15K-V1 identity-literal ablation.
 - Removed an unrun D-Y-15K-V2 target declaration so the final scored target list matches `scoring/scores.json`.

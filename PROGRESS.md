@@ -1,61 +1,34 @@
 # Progress
 
-## What Works
+## Current state (iteration 11, hardened)
 
-- The official FLORA source release is present under `method/FLORA`.
-- FLORA worker counts are capped via `FLORA_WORKERS` so small jobs do not spawn excessive processes.
-- The tracked data directory contains two small KG alignment settings: a structural opaque-name benchmark and the official restaurant small-test pair.
-- The verified OpenEA v2.0 archive is available under `data/downloads/OpenEA/` for the D-W-15K-V1 identity-literal ablation.
-- `baseline/exact_literal.py` writes scored alignment artifacts in the same format expected from methods.
-- `eval/evaluate_alignments.py` evaluates method outputs without importing from `method/` and writes `scoring/scores.json`.
-- `scripts/method.sh` now runs the D-W-15K-V1 identity-literal ablation when the OpenEA archive has been downloaded.
-- `python validate.py --compare` passes after the completed CPU compute job `jobs/af80731f-364`.
-- Continuation audit confirmed the implementation is the actual FLORA fuzzy-logic alignment algorithm rather than a surrogate.
-- Continuation audit re-ran `bash scripts/evaluate.sh && python validate.py --compare` on current artifacts and restored the milestone to `core_claim_plus`.
-- Job `2a651602-feb` reached the OpenEA D-W-15K-V1 loader; the failure was isolated to empty-literal attribute rows rather than the FLORA reasoning loop.
-- The OpenEA loader now preserves tab-separated fields with empty trailing literals and skips those empty literals during graph construction.
-- Job `b267a623-e58` completed the OpenEA D-W-15K-V1 identity-literal ablation and produced a scored method artifact.
+- One scored experiment, `dw15k_alignment`.
+  - **Test pair:** the paper's OpenEA v1.1 D-W-15K-V1 benchmark at full size. Its gold is hidden in `eval/test/`.
+  - **Train pair:** D-W-15K-V2 with every test entity removed (11,864 visible gold links). It shares no entity with the test pair.
+- Reference: the official FLORA code (`method/FLORA`) at the paper's settings, plus the paper's Eq. 3 final assignment (`method/finalize_alignment.py`).
+  - Settings: PEARL-small string similarity, α = 3, θ_r = 0.1, θ_s = 0.7, θ_e = 0.1, ε = 0.01, global functionality for relation lists of length 1–2.
+  - Run by `scripts/method.sh`: about 10 min per KG pair on 4 workers; peak memory 8.3 GB.
+- Baselines: `baseline/literal_overlap.py`, scoring pairs by shared attribute values, with and without one step of neighbour voting.
 
-## Results
+## Results (hidden test, job `a6e908ee-415`)
 
-The compact reproduction supports the core claim on more than one setting. The official FLORA implementation was run on two tracked KG pairs and scored through the method-independent evaluator.
+| method | P | R | F1 |
+|---|---|---|---|
+| FLORA (reference) | 0.973 | 0.833 | 0.898 |
+| paper FLORA (Table 1) | 0.954 | 0.838 | 0.893 |
+| FLORA without literal similarity (paper ablation) | 0.967 | 0.789 | 0.869 (paper 0.862) |
+| FLORA without relation lists (paper ablation) | 0.956 | 0.708 | 0.814 (paper 0.721) |
+| literal overlap + 1 hop (baseline) | 0.990 | 0.585 | 0.735 |
+| literal overlap (baseline) | 0.988 | 0.488 | 0.653 |
 
-Current reproduced scores:
+On the train pair, the reference scores F1 0.949 and the baselines 0.779 and 0.692.
 
-- `structural_alignment`: exact literal baseline entity F1 0.909 / relation F1 0.0; FLORA entity F1 1.0 / relation F1 1.0.
-- `restaurant_alignment`: exact literal baseline entity F1 0.375 / relation F1 0.0; FLORA entity F1 1.0 / relation F1 1.0.
-- `openea_dw15k_v1_without_literal_similarity`: FLORA identity-literal precision 0.836, recall 0.746, F1 0.788; paper reports precision 0.939, recall 0.797, F1 0.862.
+The full variant and shortcut audit is in `HARDENING.md`.
 
-Paper-reported headline numbers for context:
+## Deviations from the paper
 
-- D-W-15K-V1 unsupervised FLORA: precision 0.954, recall 0.838, F1 0.893.
-- D-W-15K-V2 unsupervised FLORA: precision 0.978, recall 0.947, F1 0.962.
-- OAEI Memory-Alpha/Star-Trek overall FLORA: precision 0.96, recall 0.95, F1 0.95.
-- OAEI Star-Wars/Star-Trek overall FLORA: precision 0.98, recall 0.96, F1 0.97.
-
-`scoring/reference.json` now includes those paper-reported headline experiments as reference-only entries, the paper's D-W-15K-V1 no-literal-similarity ablation, and the two compact scored experiments used by `scripts/evaluate.sh`.
-
-## Remaining
-
-- A full-scale reproduction would run the OpenEA/OAEI headline rows with PEARL/LaBSE literal similarity.
-- Additional paper ablations could be added for relation-list and aggregation variants if more budget is available.
-- Current validated milestone is `secondary_claims`.
-
-## Issues
-
-- The full paper datasets and pretrained literal embeddings are larger than the compact smoke reproduction. OpenEA v2.0 has been downloaded for one paper ablation, but PEARL/LaBSE literal embeddings are still not packaged.
-- The official code imports HuggingFace models for literal embeddings; the compact structural run and completed OpenEA ablation use string-identity initialization to avoid network access on compute nodes.
-- The compact evaluator scores only the declared benchmark universe from the gold files. This avoids counting FLORA's emitted literal alignments and reverse-direction diagnostic subrelations as false positives for a partial gold subset.
-- The completed CPU test job in `jobs/02711f96-8ce` ran before the evaluator fix, so its stdout contains the old over-penalized comparison. The later job `jobs/af80731f-364` supersedes it and validates the fixed packaged pipeline.
-- Scheduler job logs were removed from git tracking during continuation audit; `jobs/` remains gitignored as a generated artifact directory.
-- `scoring/scores.json` now includes the OpenEA ablation result from `checkpoints/flora_identity/openea_dw15k_v1_without_literal_similarity.ttl`.
-- OpenEA v2.0 includes attribute rows whose literal column is empty. The loader skips those rows because empty strings do not provide useful literal identity evidence.
-- The OpenEA ablation method run completed successfully; the job exit code was nonzero only because the first evaluator version emitted an undeclared `true_positives` field for this experiment.
-- Final verification removed an unrun D-Y-15K-V2 target from the scored gym surface so `TARGETS.md`, `EXPERIMENTS.md`, and `scores.json` describe the same evaluated experiments.
-
-## Deviations from Paper
-
-- The first submitted experiment uses compact tracked KG pairs instead of full OpenEA/OAEI datasets to verify the algorithm under the compute-job workflow. The method itself is the official FLORA fuzzy-logic iterative alignment algorithm, not a surrogate.
-- The structural benchmark uses string-identity literal seeding rather than PEARL/LaBSE embedding initialization. This preserves the iterative entity/relation fuzzy-logic computation while avoiding model downloads for the first CPU smoke test.
-- The OpenEA D-W-15K-V1 experiment is aligned with the paper's Table 4 no-literal-similarity ablation, not the headline FLORA row that uses PEARL literal embeddings.
-- Global relation-list functionality is precomputed up to length 4 for the compact run. This covers the evidence-list lengths used by these small KGs while avoiding the combinatorial cost of long lists on larger graphs.
+- **Final assignment.** KG1 entities are visited in sorted order, so the result does not depend on how FLORA's parallel workers' results were merged. The authors' code uses dictionary order; ties are kept as "first counterpart in FLORA's order".
+- **Data handling.**
+  - The OpenEA loader never reads the gold and skips empty literals.
+  - The string model is read from a local copy, because compute nodes are offline.
+- **Not reproduced:** D-W-15K-V2 as a standalone benchmark (it is used, minus the test entities, as the train pair), DBP15K, D-W-100K, OAEI KG track (relation and class alignment), and the min-aggregation and α = 100 ablations.
