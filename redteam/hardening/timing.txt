@@ -1,0 +1,5 @@
+v_flora_noise_seed1_3workers test seconds=711
+v_flora_pseudo_seeds test seconds=682
+v_flora_without_literal_similarity test seconds=564
+v_flora_without_relation_lists test seconds=375
+v_flora_one_iteration test seconds=106

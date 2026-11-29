@@ -1,6 +1,12 @@
 {
   "_diagnostics": {
     "dw15k_alignment": {
+      "flora": {
+        "correct_links": 10878,
+        "gold_links": 11864,
+        "predicted_links": 11067,
+        "status": "ok"
+      },
       "literal_overlap": {
         "correct_links": 6313,
         "gold_links": 11864,
@@ -18,6 +24,11 @@
   "experiments": {
     "dw15k_alignment": {
       "results": {
+        "flora": {
+          "f1": 0.9487593214425886,
+          "precision": 0.9829222011385199,
+          "recall": 0.9168914362778152
+        },
         "literal_overlap": {
           "f1": 0.6919114423498466,
           "precision": 0.9888784461152882,

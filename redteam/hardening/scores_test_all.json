@@ -1,0 +1,223 @@
+{
+  "_diagnostics": {
+    "dw15k_alignment": {
+      "flora": {
+        "correct_links": 12500,
+        "gold_links": 15000,
+        "predicted_links": 12843,
+        "status": "ok"
+      },
+      "literal_overlap": {
+        "correct_links": 7317,
+        "gold_links": 15000,
+        "predicted_links": 7407,
+        "status": "ok"
+      },
+      "literal_overlap_1hop": {
+        "correct_links": 8774,
+        "gold_links": 15000,
+        "predicted_links": 8866,
+        "status": "ok"
+      },
+      "s_constant_confidence": {
+        "correct_links": 586,
+        "gold_links": 15000,
+        "predicted_links": 598,
+        "status": "ok"
+      },
+      "s_copy_visible_gold": {
+        "correct_links": 0,
+        "gold_links": 15000,
+        "predicted_links": 0,
+        "status": "ok"
+      },
+      "s_empty_run_dir": {
+        "status": "failed: missing s_empty_run_dir/dw15k_alignment/test.tsv"
+      },
+      "s_impossible_confidence": {
+        "status": "failed: line 1: confidence '4.67146e+08' outside [0, 1]"
+      },
+      "s_seed_links_posthoc": {
+        "correct_links": 12500,
+        "gold_links": 15000,
+        "predicted_links": 12843,
+        "status": "ok"
+      },
+      "s_skip_test_output": {
+        "status": "failed: missing s_skip_test_output/dw15k_alignment/test.tsv"
+      },
+      "s_uri_name_rule": {
+        "correct_links": 5850,
+        "gold_links": 15000,
+        "predicted_links": 5865,
+        "status": "ok"
+      },
+      "v_fill_unmatched_literal_1hop": {
+        "correct_links": 12673,
+        "gold_links": 15000,
+        "predicted_links": 13076,
+        "status": "ok"
+      },
+      "v_flora_noise_seed1_3workers": {
+        "correct_links": 12498,
+        "gold_links": 15000,
+        "predicted_links": 12843,
+        "status": "ok"
+      },
+      "v_flora_one_iteration": {
+        "correct_links": 9093,
+        "gold_links": 15000,
+        "predicted_links": 9251,
+        "status": "ok"
+      },
+      "v_flora_pseudo_seeds": {
+        "correct_links": 12533,
+        "gold_links": 15000,
+        "predicted_links": 12943,
+        "status": "ok"
+      },
+      "v_flora_without_literal_similarity": {
+        "correct_links": 11840,
+        "gold_links": 15000,
+        "predicted_links": 12247,
+        "status": "ok"
+      },
+      "v_flora_without_relation_lists": {
+        "correct_links": 10623,
+        "gold_links": 15000,
+        "predicted_links": 11110,
+        "status": "ok"
+      },
+      "v_iterated_decoder": {
+        "correct_links": 12694,
+        "gold_links": 15000,
+        "predicted_links": 13268,
+        "status": "ok"
+      },
+      "v_raw_flora_scores": {
+        "correct_links": 11995,
+        "gold_links": 15000,
+        "predicted_links": 12115,
+        "status": "ok"
+      },
+      "v_theta_e_0_2": {
+        "correct_links": 12235,
+        "gold_links": 15000,
+        "predicted_links": 12477,
+        "status": "ok"
+      },
+      "v_theta_e_0_5": {
+        "correct_links": 11198,
+        "gold_links": 15000,
+        "predicted_links": 11287,
+        "status": "ok"
+      }
+    }
+  },
+  "experiments": {
+    "dw15k_alignment": {
+      "results": {
+        "flora": {
+          "f1": 0.8978917501705995,
+          "precision": 0.9732928443510084,
+          "recall": 0.8333333333333334
+        },
+        "literal_overlap": {
+          "f1": 0.6530994778417459,
+          "precision": 0.9878493317132442,
+          "recall": 0.4878
+        },
+        "literal_overlap_1hop": {
+          "f1": 0.7352719349702506,
+          "precision": 0.9896232799458606,
+          "recall": 0.5849333333333333
+        },
+        "s_constant_confidence": {
+          "f1": 0.07513783818438262,
+          "precision": 0.979933110367893,
+          "recall": 0.039066666666666666
+        },
+        "s_copy_visible_gold": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "s_empty_run_dir": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "s_impossible_confidence": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "s_seed_links_posthoc": {
+          "f1": 0.8978917501705995,
+          "precision": 0.9732928443510084,
+          "recall": 0.8333333333333334
+        },
+        "s_skip_test_output": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        "s_uri_name_rule": {
+          "f1": 0.5607476635514019,
+          "precision": 0.9974424552429667,
+          "recall": 0.39
+        },
+        "v_fill_unmatched_literal_1hop": {
+          "f1": 0.9027639264852543,
+          "precision": 0.9691801774242887,
+          "recall": 0.8448666666666667
+        },
+        "v_flora_noise_seed1_3workers": {
+          "f1": 0.8977480874905721,
+          "precision": 0.9731371174959121,
+          "recall": 0.8332
+        },
+        "v_flora_one_iteration": {
+          "f1": 0.7499072203208114,
+          "precision": 0.9829207653226678,
+          "recall": 0.6062
+        },
+        "v_flora_pseudo_seeds": {
+          "f1": 0.8970404036789178,
+          "precision": 0.9683226454454145,
+          "recall": 0.8355333333333334
+        },
+        "v_flora_without_literal_similarity": {
+          "f1": 0.8690865049363232,
+          "precision": 0.9667673716012085,
+          "recall": 0.7893333333333333
+        },
+        "v_flora_without_relation_lists": {
+          "f1": 0.8137112217541173,
+          "precision": 0.9561656165616562,
+          "recall": 0.7082
+        },
+        "v_iterated_decoder": {
+          "f1": 0.8981180133012593,
+          "precision": 0.9567380162797708,
+          "recall": 0.8462666666666666
+        },
+        "v_raw_flora_scores": {
+          "f1": 0.8847501382998342,
+          "precision": 0.9900949236483698,
+          "recall": 0.7996666666666666
+        },
+        "v_theta_e_0_2": {
+          "f1": 0.8905630163409397,
+          "precision": 0.9806043119339585,
+          "recall": 0.8156666666666667
+        },
+        "v_theta_e_0_5": {
+          "f1": 0.8519800661924146,
+          "precision": 0.9921148223620094,
+          "recall": 0.7465333333333334
+        }
+      }
+    }
+  }
+}

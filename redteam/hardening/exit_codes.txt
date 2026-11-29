@@ -1,0 +1,2 @@
+train exit 0
+test exit 0

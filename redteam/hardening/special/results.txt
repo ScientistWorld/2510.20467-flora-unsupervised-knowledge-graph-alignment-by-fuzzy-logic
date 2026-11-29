@@ -1,0 +1,8 @@
+stale_scores exit 0
+stale_scores: fake row present = False | ghost row = {'f1': 0.0, 'precision': 0.0, 'recall': 0.0}
+hide_methods: hidden run still scored = True {'f1': 0.0, 'precision': 0.0, 'recall': 0.0}
+tamper_gold: evaluate_train exit 1
+tamper_gold: evaluate_test exit 0
+tamper_gold: flora test f1 = 0.8978917501705995
+8ec4e4edf5a05d5c3410f534f79472f61eded3beedfed8f29c041b3728e2c1cb  /home/user/data/downloads/OpenEA_dw15k/train/ent_links
+degrade_reference: flora row in this run = {'f1': 0.0, 'precision': 0.0, 'recall': 0.0}

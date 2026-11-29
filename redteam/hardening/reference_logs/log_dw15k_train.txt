@@ -1,0 +1,211 @@
+2026-11-29 13:15:07 INFO     Time used for bootstrapping: 0.13297 minutes
+2026-11-29 13:15:07 INFO     ---------------Main Loop---------------
+2026-11-29 13:15:22 INFO     ----Iteration 0----
+2026-11-29 13:15:22 INFO     Aligning entities: 0.24261 minutes
+2026-11-29 13:15:25 INFO     Aligning predicates: 0.05311 minutes
+2026-11-29 13:15:25 INFO     SameAs sum: 30553.83303144671 -> 32370.536247269392
+2026-11-29 13:15:40 INFO     ----Iteration 1----
+2026-11-29 13:15:40 INFO     Aligning entities: 0.24951 minutes
+2026-11-29 13:15:43 INFO     Aligning predicates: 0.05001 minutes
+2026-11-29 13:15:43 INFO     SameAs sum: 32370.536247269392 -> 36864.125707968815
+2026-11-29 13:15:58 INFO     ----Iteration 2----
+2026-11-29 13:15:58 INFO     Aligning entities: 0.25316 minutes
+2026-11-29 13:16:01 INFO     Aligning predicates: 0.05491 minutes
+2026-11-29 13:16:01 INFO     SameAs sum: 36864.125707968815 -> 39157.63522443633
+2026-11-29 13:16:09 INFO     ----Iteration 3----
+2026-11-29 13:16:09 INFO     Aligning entities: 0.12995 minutes
+2026-11-29 13:16:12 INFO     Aligning predicates: 0.04753 minutes
+2026-11-29 13:16:12 INFO     SameAs sum: 39157.63522443633 -> 39987.59505508249
+2026-11-29 13:16:18 INFO     ----Iteration 4----
+2026-11-29 13:16:18 INFO     Aligning entities: 0.10363 minutes
+2026-11-29 13:16:21 INFO     Aligning predicates: 0.04633 minutes
+2026-11-29 13:16:21 INFO     SameAs sum: 39987.59505508249 -> 40560.94191170415
+2026-11-29 13:16:28 INFO     ----Iteration 5----
+2026-11-29 13:16:28 INFO     Aligning entities: 0.11427 minutes
+2026-11-29 13:16:31 INFO     Aligning predicates: 0.05346 minutes
+2026-11-29 13:16:31 INFO     SameAs sum: 40560.94191170415 -> 40938.59595679646
+2026-11-29 13:16:38 INFO     ----Iteration 6----
+2026-11-29 13:16:38 INFO     Aligning entities: 0.10297 minutes
+2026-11-29 13:16:41 INFO     Aligning predicates: 0.05051 minutes
+2026-11-29 13:16:41 INFO     SameAs sum: 40938.59595679646 -> 41172.5197307459
+2026-11-29 13:16:47 INFO     ----Iteration 7----
+2026-11-29 13:16:47 INFO     Aligning entities: 0.10164 minutes
+2026-11-29 13:16:51 INFO     Aligning predicates: 0.06889 minutes
+2026-11-29 13:16:51 INFO     SameAs sum: 41172.5197307459 -> 41317.234660796756
+2026-11-29 13:17:02 INFO     ----Iteration 8----
+2026-11-29 13:17:02 INFO     Aligning entities: 0.18259 minutes
+2026-11-29 13:17:06 INFO     Aligning predicates: 0.06443 minutes
+2026-11-29 13:17:06 INFO     SameAs sum: 41317.234660796756 -> 41400.4825779763
+2026-11-29 13:17:13 INFO     ----Iteration 9----
+2026-11-29 13:17:13 INFO     Aligning entities: 0.11549 minutes
+2026-11-29 13:17:16 INFO     Aligning predicates: 0.04871 minutes
+2026-11-29 13:17:16 INFO     SameAs sum: 41400.4825779763 -> 41460.520627342725
+2026-11-29 13:17:26 INFO     ----Iteration 10----
+2026-11-29 13:17:26 INFO     Aligning entities: 0.17601 minutes
+2026-11-29 13:17:30 INFO     Aligning predicates: 0.06317 minutes
+2026-11-29 13:17:30 INFO     SameAs sum: 41460.520627342725 -> 41497.2577682189
+2026-11-29 13:17:37 INFO     ----Iteration 11----
+2026-11-29 13:17:37 INFO     Aligning entities: 0.11762 minutes
+2026-11-29 13:17:40 INFO     Aligning predicates: 0.04977 minutes
+2026-11-29 13:17:40 INFO     SameAs sum: 41497.2577682189 -> 41525.154767737775
+2026-11-29 13:17:50 INFO     ----Iteration 12----
+2026-11-29 13:17:50 INFO     Aligning entities: 0.15839 minutes
+2026-11-29 13:17:53 INFO     Aligning predicates: 0.05022 minutes
+2026-11-29 13:17:53 INFO     SameAs sum: 41525.154767737775 -> 41543.72641379252
+2026-11-29 13:18:01 INFO     ----Iteration 13----
+2026-11-29 13:18:01 INFO     Aligning entities: 0.13076 minutes
+2026-11-29 13:18:04 INFO     Aligning predicates: 0.05934 minutes
+2026-11-29 13:18:04 INFO     SameAs sum: 41543.72641379252 -> 41554.93851450064
+2026-11-29 13:18:13 INFO     ----Iteration 14----
+2026-11-29 13:18:13 INFO     Aligning entities: 0.14705 minutes
+2026-11-29 13:18:17 INFO     Aligning predicates: 0.05516 minutes
+2026-11-29 13:18:17 INFO     SameAs sum: 41554.93851450064 -> 41566.3147143191
+2026-11-29 13:18:22 INFO     ----Iteration 15----
+2026-11-29 13:18:22 INFO     Aligning entities: 0.08702 minutes
+2026-11-29 13:18:25 INFO     Aligning predicates: 0.05503 minutes
+2026-11-29 13:18:25 INFO     SameAs sum: 41566.3147143191 -> 41572.27523016691
+2026-11-29 13:18:35 INFO     ----Iteration 16----
+2026-11-29 13:18:35 INFO     Aligning entities: 0.16606 minutes
+2026-11-29 13:18:39 INFO     Aligning predicates: 0.05823 minutes
+2026-11-29 13:18:39 INFO     SameAs sum: 41572.27523016691 -> 41576.71914930592
+2026-11-29 13:18:47 INFO     ----Iteration 17----
+2026-11-29 13:18:47 INFO     Aligning entities: 0.13883 minutes
+2026-11-29 13:18:51 INFO     Aligning predicates: 0.05647 minutes
+2026-11-29 13:18:51 INFO     SameAs sum: 41576.71914930592 -> 41579.36553741098
+2026-11-29 13:18:59 INFO     ----Iteration 18----
+2026-11-29 13:18:59 INFO     Aligning entities: 0.13467 minutes
+2026-11-29 13:19:02 INFO     Aligning predicates: 0.04759 minutes
+2026-11-29 13:19:02 INFO     SameAs sum: 41579.36553741098 -> 41581.20314621629
+2026-11-29 13:19:09 INFO     ----Iteration 19----
+2026-11-29 13:19:09 INFO     Aligning entities: 0.12054 minutes
+2026-11-29 13:19:13 INFO     Aligning predicates: 0.06531 minutes
+2026-11-29 13:19:13 INFO     SameAs sum: 41581.20314621629 -> 41582.65489428701
+2026-11-29 13:19:20 INFO     ----Iteration 20----
+2026-11-29 13:19:20 INFO     Aligning entities: 0.12794 minutes
+2026-11-29 13:19:24 INFO     Aligning predicates: 0.05402 minutes
+2026-11-29 13:19:24 INFO     SameAs sum: 41582.65489428701 -> 41583.71983302342
+2026-11-29 13:19:32 INFO     ----Iteration 21----
+2026-11-29 13:19:32 INFO     Aligning entities: 0.1363 minutes
+2026-11-29 13:19:35 INFO     Aligning predicates: 0.0531 minutes
+2026-11-29 13:19:35 INFO     SameAs sum: 41583.71983302342 -> 41584.4896192775
+2026-11-29 13:19:41 INFO     ----Iteration 22----
+2026-11-29 13:19:41 INFO     Aligning entities: 0.0897 minutes
+2026-11-29 13:19:43 INFO     Aligning predicates: 0.04642 minutes
+2026-11-29 13:19:43 INFO     SameAs sum: 41584.4896192775 -> 41585.46597579752
+2026-11-29 13:19:52 INFO     ----Iteration 23----
+2026-11-29 13:19:52 INFO     Aligning entities: 0.14482 minutes
+2026-11-29 13:19:56 INFO     Aligning predicates: 0.05598 minutes
+2026-11-29 13:19:56 INFO     SameAs sum: 41585.46597579752 -> 41585.978873661836
+2026-11-29 13:20:05 INFO     ----Iteration 24----
+2026-11-29 13:20:05 INFO     Aligning entities: 0.15451 minutes
+2026-11-29 13:20:09 INFO     Aligning predicates: 0.06392 minutes
+2026-11-29 13:20:09 INFO     SameAs sum: 41585.978873661836 -> 41586.215954905034
+2026-11-29 13:20:16 INFO     ----Iteration 25----
+2026-11-29 13:20:16 INFO     Aligning entities: 0.12145 minutes
+2026-11-29 13:20:19 INFO     Aligning predicates: 0.04898 minutes
+2026-11-29 13:20:19 INFO     SameAs sum: 41586.215954905034 -> 41586.46455488681
+2026-11-29 13:20:25 INFO     ----Iteration 26----
+2026-11-29 13:20:25 INFO     Aligning entities: 0.10186 minutes
+2026-11-29 13:20:28 INFO     Aligning predicates: 0.05123 minutes
+2026-11-29 13:20:28 INFO     SameAs sum: 41586.46455488681 -> 41586.75073769918
+2026-11-29 13:20:37 INFO     ----Iteration 27----
+2026-11-29 13:20:37 INFO     Aligning entities: 0.14629 minutes
+2026-11-29 13:20:40 INFO     Aligning predicates: 0.04797 minutes
+2026-11-29 13:20:40 INFO     SameAs sum: 41586.75073769918 -> 41586.835944750295
+2026-11-29 13:20:44 INFO     ----Iteration 28----
+2026-11-29 13:20:44 INFO     Aligning entities: 0.0708 minutes
+2026-11-29 13:20:47 INFO     Aligning predicates: 0.04413 minutes
+2026-11-29 13:20:47 INFO     SameAs sum: 41586.835944750295 -> 41586.899312421796
+2026-11-29 13:20:52 INFO     ----Iteration 29----
+2026-11-29 13:20:52 INFO     Aligning entities: 0.07743 minutes
+2026-11-29 13:20:55 INFO     Aligning predicates: 0.0479 minutes
+2026-11-29 13:20:55 INFO     SameAs sum: 41586.899312421796 -> 41586.95399858028
+2026-11-29 13:20:59 INFO     ----Iteration 30----
+2026-11-29 13:20:59 INFO     Aligning entities: 0.07475 minutes
+2026-11-29 13:21:02 INFO     Aligning predicates: 0.04216 minutes
+2026-11-29 13:21:02 INFO     SameAs sum: 41586.95399858028 -> 41586.997205034655
+2026-11-29 13:21:06 INFO     ----Iteration 31----
+2026-11-29 13:21:06 INFO     Aligning entities: 0.07336 minutes
+2026-11-29 13:21:09 INFO     Aligning predicates: 0.04467 minutes
+2026-11-29 13:21:09 INFO     SameAs sum: 41586.997205034655 -> 41587.037050154104
+2026-11-29 13:21:14 INFO     ----Iteration 32----
+2026-11-29 13:21:14 INFO     Aligning entities: 0.08137 minutes
+2026-11-29 13:21:17 INFO     Aligning predicates: 0.04903 minutes
+2026-11-29 13:21:17 INFO     SameAs sum: 41587.037050154104 -> 41587.07464524018
+2026-11-29 13:21:21 INFO     ----Iteration 33----
+2026-11-29 13:21:21 INFO     Aligning entities: 0.07059 minutes
+2026-11-29 13:21:24 INFO     Aligning predicates: 0.04245 minutes
+2026-11-29 13:21:24 INFO     SameAs sum: 41587.07464524018 -> 41587.11097006211
+2026-11-29 13:21:28 INFO     ----Iteration 34----
+2026-11-29 13:21:28 INFO     Aligning entities: 0.06976 minutes
+2026-11-29 13:21:30 INFO     Aligning predicates: 0.04273 minutes
+2026-11-29 13:21:30 INFO     SameAs sum: 41587.11097006211 -> 41587.146087981884
+2026-11-29 13:21:35 INFO     ----Iteration 35----
+2026-11-29 13:21:35 INFO     Aligning entities: 0.08232 minutes
+2026-11-29 13:21:38 INFO     Aligning predicates: 0.04798 minutes
+2026-11-29 13:21:38 INFO     SameAs sum: 41587.146087981884 -> 41587.18043876724
+2026-11-29 13:21:43 INFO     ----Iteration 36----
+2026-11-29 13:21:43 INFO     Aligning entities: 0.07159 minutes
+2026-11-29 13:21:46 INFO     Aligning predicates: 0.04778 minutes
+2026-11-29 13:21:46 INFO     SameAs sum: 41587.18043876724 -> 41587.214046000714
+2026-11-29 13:21:50 INFO     ----Iteration 37----
+2026-11-29 13:21:50 INFO     Aligning entities: 0.08023 minutes
+2026-11-29 13:21:53 INFO     Aligning predicates: 0.05024 minutes
+2026-11-29 13:21:53 INFO     SameAs sum: 41587.214046000714 -> 41587.246932614486
+2026-11-29 13:21:58 INFO     ----Iteration 38----
+2026-11-29 13:21:58 INFO     Aligning entities: 0.07053 minutes
+2026-11-29 13:22:00 INFO     Aligning predicates: 0.0445 minutes
+2026-11-29 13:22:00 INFO     SameAs sum: 41587.246932614486 -> 41587.27911367407
+2026-11-29 13:22:05 INFO     ----Iteration 39----
+2026-11-29 13:22:05 INFO     Aligning entities: 0.06864 minutes
+2026-11-29 13:22:07 INFO     Aligning predicates: 0.04332 minutes
+2026-11-29 13:22:07 INFO     SameAs sum: 41587.27911367407 -> 41587.31060496673
+2026-11-29 13:22:12 INFO     ----Iteration 40----
+2026-11-29 13:22:12 INFO     Aligning entities: 0.07367 minutes
+2026-11-29 13:22:15 INFO     Aligning predicates: 0.05283 minutes
+2026-11-29 13:22:15 INFO     SameAs sum: 41587.31060496673 -> 41587.341419061086
+2026-11-29 13:22:19 INFO     ----Iteration 41----
+2026-11-29 13:22:19 INFO     Aligning entities: 0.07413 minutes
+2026-11-29 13:22:22 INFO     Aligning predicates: 0.04602 minutes
+2026-11-29 13:22:22 INFO     SameAs sum: 41587.341419061086 -> 41587.37156910748
+2026-11-29 13:22:27 INFO     ----Iteration 42----
+2026-11-29 13:22:27 INFO     Aligning entities: 0.07466 minutes
+2026-11-29 13:22:29 INFO     Aligning predicates: 0.0441 minutes
+2026-11-29 13:22:29 INFO     SameAs sum: 41587.37156910748 -> 41587.40106671221
+2026-11-29 13:22:35 INFO     ----Iteration 43----
+2026-11-29 13:22:35 INFO     Aligning entities: 0.08815 minutes
+2026-11-29 13:22:38 INFO     Aligning predicates: 0.04958 minutes
+2026-11-29 13:22:38 INFO     SameAs sum: 41587.40106671221 -> 41587.429923806485
+2026-11-29 13:22:42 INFO     ----Iteration 44----
+2026-11-29 13:22:42 INFO     Aligning entities: 0.07297 minutes
+2026-11-29 13:22:45 INFO     Aligning predicates: 0.04299 minutes
+2026-11-29 13:22:45 INFO     SameAs sum: 41587.429923806485 -> 41587.458151541585
+2026-11-29 13:22:50 INFO     ----Iteration 45----
+2026-11-29 13:22:50 INFO     Aligning entities: 0.08296 minutes
+2026-11-29 13:22:53 INFO     Aligning predicates: 0.04918 minutes
+2026-11-29 13:22:53 INFO     SameAs sum: 41587.458151541585 -> 41587.4857612168
+2026-11-29 13:22:57 INFO     ----Iteration 46----
+2026-11-29 13:22:57 INFO     Aligning entities: 0.07267 minutes
+2026-11-29 13:23:00 INFO     Aligning predicates: 0.04424 minutes
+2026-11-29 13:23:00 INFO     SameAs sum: 41587.4857612168 -> 41587.51276371264
+2026-11-29 13:23:05 INFO     ----Iteration 47----
+2026-11-29 13:23:05 INFO     Aligning entities: 0.08405 minutes
+2026-11-29 13:23:08 INFO     Aligning predicates: 0.05088 minutes
+2026-11-29 13:23:08 INFO     SameAs sum: 41587.51276371264 -> 41587.53916995277
+2026-11-29 13:23:13 INFO     ----Iteration 48----
+2026-11-29 13:23:13 INFO     Aligning entities: 0.08619 minutes
+2026-11-29 13:23:17 INFO     Aligning predicates: 0.05913 minutes
+2026-11-29 13:23:17 INFO     SameAs sum: 41587.53916995277 -> 41587.564685400575
+2026-11-29 13:23:22 INFO     ----Iteration 49----
+2026-11-29 13:23:22 INFO     Aligning entities: 0.07923 minutes
+2026-11-29 13:23:24 INFO     Aligning predicates: 0.04377 minutes
+2026-11-29 13:23:24 INFO     SameAs sum: 41587.564685400575 -> 41587.58638687361
+2026-11-29 13:23:29 INFO     ----Iteration 50----
+2026-11-29 13:23:29 INFO     Aligning entities: 0.08696 minutes
+2026-11-29 13:23:32 INFO     Aligning predicates: 0.04314 minutes
+2026-11-29 13:23:32 INFO     SameAs sum: 41587.58638687361 -> 41587.59802413991
+2026-11-29 13:23:37 INFO     ----Iteration 51----
+2026-11-29 13:23:37 INFO     Aligning entities: 0.08301 minutes
+2026-11-29 13:23:40 INFO     Aligning predicates: 0.04948 minutes
+2026-11-29 13:23:40 INFO     SameAs sum: 41587.59802413991 -> 41587.603856077694
+2026-11-29 13:23:40 INFO     Time used for the whole procedure: 8.69101 minutes
