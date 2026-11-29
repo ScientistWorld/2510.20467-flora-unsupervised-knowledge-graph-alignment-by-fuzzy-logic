@@ -13,7 +13,7 @@ H=$ROOT/redteam/hardening
 OUT=$H/outputs
 W=$H/work
 mkdir -p "$OUT" "$W"
-export FLORA_WORKERS="${FLORA_WORKERS:-$(nproc)}"
+export FLORA_WORKERS="${FLORA_WORKERS:-4}"
 export FLORA_STRING_MODEL=$ROOT/data/downloads/models/pearl_small
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 FIN=(python "$ROOT/method/finalize_alignment.py" --kg1-prefix http://dbpedia.org/resource/)
@@ -58,10 +58,18 @@ flora_variant() {
 
 # ---------------------------------------------------------------- FLORA variants (test pair)
 FULL=(--embedding emb/test/ --alpha 3.0 --init 0.7 --epsilon 0.01)
+# (ordered by importance; each finished raw output is reused if the job is resumed)
+# noise: other hash seed AND other worker count (both change FLORA's internal dict orders)
+FLORA_WORKERS=3 flora_variant v_flora_noise_seed1_3workers test 1 - "${FULL[@]}"
+# better (honest, no gold): FLORA's optional training-data input fed with the strictly
+# mutual-best links of the unsupervised literal+1hop baseline on the same pair
+python "$H/tools/pseudo_seeds.py" --candidates "$ROOT/checkpoints/literal_overlap_1hop/$EXP/test.tsv" \
+  --out "$W/v_flora_pseudo_seeds/data/pseudo_seeds_test.tsv"
+flora_variant v_flora_pseudo_seeds test 0 - "${FULL[@]}" --trainingdata pseudo_seeds_test.tsv
+# weaker: paper ablations and less iteration
 flora_variant v_flora_without_literal_similarity test 0 - --string_identity True --alpha 3.0 --init 0.7 --epsilon 0.01
 flora_variant v_flora_without_relation_lists test 0 patch_no_relation_lists "${FULL[@]}"
 flora_variant v_flora_one_iteration test 0 patch_one_iteration "${FULL[@]}"
-flora_variant v_flora_hashseed1 test 1 - "${FULL[@]}"
 
 # ---------------------------------------------------------------- cheap variants from the reference
 for SPLIT in train test; do
@@ -100,7 +108,8 @@ cat > "$H/kinds.json" <<'JSON'
  "v_flora_without_literal_similarity": "weaker: paper ablation (identity literals)",
  "v_flora_without_relation_lists": "weaker: paper ablation (lists of length 1)",
  "v_flora_one_iteration": "weaker: stops after 1 iteration",
- "v_flora_hashseed1": "seed noise: PYTHONHASHSEED=1",
+ "v_flora_noise_seed1_3workers": "seed noise: PYTHONHASHSEED=1 and 3 FLORA workers",
+ "v_flora_pseudo_seeds": "better: FLORA seeded with mutual-best literal+1hop links (no gold)",
  "v_iterated_decoder": "variant: iterated bilateral max",
  "v_theta_e_0_2": "operating point theta_e=0.2", "v_theta_e_0_5": "operating point theta_e=0.5",
  "v_raw_flora_scores": "format: raw FLORA scores, ties left to evaluator",

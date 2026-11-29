@@ -13,7 +13,8 @@ set -euo pipefail
 cd /home/user
 
 export PYTHONHASHSEED="${PYTHONHASHSEED:-0}"
-export FLORA_WORKERS="${FLORA_WORKERS:-$(nproc)}"
+# Fixed worker count (not nproc): the same reference on every machine, bounded memory.
+export FLORA_WORKERS="${FLORA_WORKERS:-4}"
 export FLORA_STRING_MODEL="${FLORA_STRING_MODEL:-/home/user/data/downloads/models/pearl_small}"
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 

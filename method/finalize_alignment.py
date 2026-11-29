@@ -7,8 +7,11 @@ bilateral-max pairs, and store one counterpart per entity.  It follows the
 authors' released evaluation code (src/eval.py: ``load_ent_results`` +
 ``bilateral_max_assign`` + ``openea_eval``, which keeps "only the first" tied
 counterpart of each KG1 entity), made deterministic and strictly one-to-one:
-ties are resolved in FLORA's own output order (the order in which FLORA derived
-the candidates), first on the KG1 side and then on the KG2 side.
+KG1 entities are visited in sorted order, and the tied best counterparts of
+one KG1 entity keep FLORA's own output order (the order in which FLORA derived
+them from its evidence ranking).  The authors' code visits KG1 entities in
+FLORA's dictionary order, which depends on how the parallel workers' results
+were merged (i.e. on machine load); sorting removes that dependence.
 
 ``--decoder iterated`` is a variant (not the paper's): it repeats the same
 bilateral-max assignment on the entities left unmatched, until nothing changes.
@@ -84,7 +87,8 @@ def one_to_one(assign: Dict[str, Dict[str, float]]) -> List[Tuple[str, str, floa
 
 
 def paper_decoder(scores: Dict[str, Dict[str, float]]) -> List[Tuple[str, str, float]]:
-    return one_to_one(authors_bilateral_max(scores))
+    ordered = {e1: scores[e1] for e1 in sorted(scores)}  # load-independent KG1 order
+    return one_to_one(authors_bilateral_max(ordered))
 
 
 def iterated_decoder(scores: Dict[str, Dict[str, float]]) -> List[Tuple[str, str, float]]:

@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Hardening job (CPU, resumable): FLORA reference (official settings, PEARL-small) on OpenEA v1.1 D-W-15K test/train pairs, baselines, 5 FLORA variants (noise, pseudo-seeds, 3 weaker), cheap variants and shortcuts through the hidden test, reference-only score files + validate."
